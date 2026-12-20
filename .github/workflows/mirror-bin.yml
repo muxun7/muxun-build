@@ -14,8 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: download firmware
         env:
-          TMP_URL: https://tmpfiles.org/dl/1797780048.0ef2da9ce679845c/wqAchNl08wBv/muxun_integrated_v8_merged.bin
-          WANT_SHA: 69e343918a36cbd01dd48990634d764ba8314a93101538cc8c5f653729482185
+          TMP_URL: https://tmpfiles.org/dl/1797781932.14f959a34a877ab7/wKAMhX6Mj6Jg/muxun_integrated_v8_merged.bin
+          WANT_SHA: 5fd5e63b3730dc73a6c89eb74c8b313ebf7a5720475a5138abe374354703827e
         run: |
           set -euo pipefail
           mkdir -p fw

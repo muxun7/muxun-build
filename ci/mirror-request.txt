@@ -1,1 +1,1 @@
-mirror v8 69e34391
+mirror v8 5fd5e63b gatt-static-fix
