@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  actions: read
 jobs:
   mirror:
     runs-on: ubuntu-latest
@@ -15,18 +14,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: download firmware
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TMP_URL: https://tmpfiles.org/dl/whAdhflUuDVR/muxun_integrated_v8_merged.bin
+          TMP_URL: https://tmpfiles.org/dl/1797778632.1728aad5dcac361e/whAdhflUuDVR/muxun_integrated_v8_merged.bin
           WANT_SHA: 8145cacf596c7322a197073dc2ca9ee3a06fe17da21f4e54a136da605740ce9d
         run: |
           set -euo pipefail
           mkdir -p fw
-          curl -fL --retry 5 "$TMP_URL" -o fw/muxun_integrated_v8_merged.bin
+          curl -fL --retry 5 -A "Mozilla/5.0" "$TMP_URL" -o fw/muxun_integrated_v8_merged.bin
           BIN=fw/muxun_integrated_v8_merged.bin
           ls -la "$BIN"
           GOT=$(sha256sum "$BIN" | cut -d' ' -f1)
           echo "sha=$GOT"
-          [ "$GOT" = "$WANT_SHA" ] || { echo "SHA MISMATCH"; exit 1; }
+          [ "$GOT" = "$WANT_SHA" ] || { echo "SHA MISMATCH got=$GOT"; exit 1; }
           mkdir -p pub/firmware
           cp "$BIN" pub/firmware/muxun_integrated_v8_merged.bin
           echo "$GOT  muxun_integrated_v8_merged.bin" > pub/firmware/SHA256SUMS
