@@ -1,1 +1,1 @@
-mirror v8 lcd diagnostic caff6eaa
+mirror v8 Chinese UI cloud build cec74eff
