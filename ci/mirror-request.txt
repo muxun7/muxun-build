@@ -1,1 +1,1 @@
-mirror v8 Chinese UI cloud build cec74eff
+v12 8c84d399e842c8ba3ea49d93a04ab8a9ea139db6b60909408938849925aff754
