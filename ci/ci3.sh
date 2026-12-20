@@ -82,6 +82,10 @@ DEFAULTS
 idf.py -DIDF_TARGET=esp32s3 \
   -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.esp32s3;build/muxun.defaults;balance.defaults" \
   -DBOARD_NAME=esp32-s3-touch-lcd-1.46 reconfigure || fail configure
+# esp-wifi-connect 在 reconfigure 阶段才会拉取，因此热点兼容补丁必须在此后应用。
+if [ -f /tmp/ov/wifi_ap_fix.patch ]; then
+  git apply -p1 --verbose /tmp/ov/wifi_ap_fix.patch || fail wifi-ap-patch
+fi
 
 phase 4-build
 ninja -C build -k 0 || fail ninja
