@@ -13,14 +13,53 @@ jobs:
       image: espressif/idf:v6.1.1
     steps:
       - uses: actions/checkout@v4
+      - name: network diag
+        run: |
+          {
+            date -u
+            echo '--- overlay headers ---'
+            curl -sIL --max-time 30 "https://aka.doubaocdn.com/s/yeVnkskqjV" | grep -iE "HTTP/|content-type|content-length|location" | head -20
+            echo '--- overlay download ---'
+            curl -sL --max-time 180 "https://aka.doubaocdn.com/s/yeVnkskqjV" -o /tmp/ov.tgz && sha256sum /tmp/ov.tgz && file /tmp/ov.tgz
+          } 2>&1 | tee net.log
       - name: muxun build
-        run: bash ci/ci3.sh
+        run: |
+          git config --global --add safe.directory '*' || true
+          bash ci/ci3.sh
+      - name: annotate failure
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import os
+          p=os.path.join(os.environ.get('GITHUB_WORKSPACE','.'),'build.log')
+          try:
+              t=open(p,'rb').read()[-3500:].decode('utf-8','replace')
+          except Exception as e:
+              t='no build.log: %s'%e
+          t=t.replace('%','%25').replace('\r',' ').replace('\n','%0A')
+          print('::error::'+t[:3400])
+          PY
+      - name: publish ci-status branch
+        if: always()
+        run: |
+          set -x
+          git config user.name muxun-ci
+          git config user.email ci@users.noreply.github.com
+          mkdir -p ci-status
+          if [ -f build.log ]; then tail -c 60000 build.log > ci-status/build_tail.txt; else echo 'no build.log' > ci-status/build_tail.txt; fi
+          [ -f result.json ] && cp result.json ci-status/result.json || true
+          [ -f net.log ] && cp net.log ci-status/net.txt || true
+          git add -f ci-status
+          git commit -m "ci status run ${{ github.run_number }}" || echo 'nothing to commit'
+          git push origin HEAD:refs/heads/ci-status --force
       - name: upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: build.log
+          path: |
+            build.log
+            net.log
           if-no-files-found: ignore
       - name: upload firmware
         if: always()
