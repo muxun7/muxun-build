@@ -8,12 +8,24 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     container:
       image: espressif/idf:v6.1.1
     steps:
       - uses: actions/checkout@v4
-      - name: build
-        run: |
-          curl -sL --max-time 120 "https://aka.doubaocdn.com/s/PVE4fJBLbm" -o /tmp/ci.sh
-          bash /tmp/ci.sh
+      - name: muxun build
+        run: bash ci/ci3.sh
+      - name: upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+      - name: upload firmware
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: muxun-firmware
+          path: out/*
+          if-no-files-found: ignore
