@@ -16,34 +16,13 @@ jobs:
       - name: download firmware
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TMP_URL: https://tmpfiles.org/dl/wLAhhOwsA648/muxun_integrated_v8_merged.bin
-          WANT_SHA: 1b6e5ab69c8cfa1a5e67f354633aaec8a43a1c4b88f83959ec3bc4eb73172185
+          TMP_URL: https://tmpfiles.org/dl/whAdhflUuDVR/muxun_integrated_v8_merged.bin
+          WANT_SHA: 8145cacf596c7322a197073dc2ca9ee3a06fe17da21f4e54a136da605740ce9d
         run: |
           set -euo pipefail
           mkdir -p fw
-          curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs?branch=main&status=success&per_page=1" -o runs.json || true
-          RUN_ID=$(jq -r '.workflow_runs[0].id // empty' runs.json 2>/dev/null || true)
-          echo "RUN_ID=$RUN_ID"
-          if [ -n "${RUN_ID:-}" ]; then
-            curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" -o arts.json || true
-            AID=$(jq -r '.artifacts[]? | select(.expired==false and (.name|test("firmware|out"))) | .id' arts.json 2>/dev/null | head -1 || true)
-            echo "AID=$AID"
-            if [ -n "${AID:-}" ]; then
-              curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-                "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" -o fw.zip
-              file fw.zip
-              unzip -o fw.zip -d fw || true
-            fi
-          fi
-          BIN=$(find fw -name '*.bin' -size +1M | head -1 || true)
-          if [ -z "${BIN:-}" ]; then
-            echo "artifact miss, fallback tmpfiles"
-            curl -fL --retry 5 "$TMP_URL" -o fw/muxun_integrated_v8_merged.bin
-            BIN=fw/muxun_integrated_v8_merged.bin
-          fi
-          echo "BIN=$BIN"
+          curl -fL --retry 5 "$TMP_URL" -o fw/muxun_integrated_v8_merged.bin
+          BIN=fw/muxun_integrated_v8_merged.bin
           ls -la "$BIN"
           GOT=$(sha256sum "$BIN" | cut -d' ' -f1)
           echo "sha=$GOT"
@@ -62,5 +41,5 @@ jobs:
           cp pub/firmware/muxun_integrated_v8_merged.bin firmware/
           cp pub/firmware/SHA256SUMS firmware/
           git add firmware
-          git commit -m "firmware v8 merged from $GITHUB_SHA"
+          git commit -m "firmware v8 merged $WANT_SHA"
           git push -f origin HEAD:firmware
