@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 木寻整合固件 CI v7：overlay 地址由 ci/overlay.env 管理；失败抽取 error 摘要
+# 木寻整合固件 CI v8：overlay 地址由 ci/overlay.env 管理；失败抽取 error 摘要；
+# 成功后输出符号表，并按 ci/symbols.txt 解析真机崩溃地址（不改变固件产物）
 set -Eeuo pipefail
 git config --global --add safe.directory '*' 2>/dev/null || true
 
@@ -92,6 +93,25 @@ cp build/merged-binary.bin "$OUT/muxun_integrated_v8_merged.bin"
 cp "$LOG" "$OUT/build.log" 2>/dev/null || true
 BIN="$OUT/muxun_integrated_v8_merged.bin"
 SHA256=$(sha256sum "$BIN" | cut -d' ' -f1); SIZE=$(stat -c%s "$BIN")
+
+# ---- 诊断信息：符号表 + 崩溃地址解析（ci/symbols.txt 每行一个 0x 地址）----
+if [ -f build/xiaozhi.elf ]; then
+  xtensa-esp32s3-elf-nm -n --defined-only build/xiaozhi.elf 2>/dev/null \
+    | awk '$2=="t"||$2=="T"{print $1" "$3}' > "$WS/symbols.txt" || true
+  if [ -f "$WS/ci/symbols.txt" ]; then
+    {
+      echo "===== ADDRLINES ====="
+      for a in $(grep -oE "0x[0-9a-fA-F]{8}" "$WS/ci/symbols.txt" | sort -u); do
+        fn=$(xtensa-esp32s3-elf-addr2line -e build/xiaozhi.elf -f -C "$a" 2>/dev/null | head -1)
+        loc=$(xtensa-esp32s3-elf-addr2line -e build/xiaozhi.elf -C "$a" 2>/dev/null | tail -1)
+        echo "$a  $fn  @ $loc"
+      done
+      echo "===== END ADDRLINES ====="
+    } > "$WS/addr2line.txt" 2>&1 || true
+    cat "$WS/addr2line.txt"
+  fi
+fi
+
 U1=$(curl -sS --max-time 300 -F "reqtype=fileupload" -F "fileToUpload=@$BIN" https://catbox.moe/user/api.php || true)
 U2=$(curl -sS --max-time 300 -F "file=@$BIN" https://tmpfiles.org/api/v1/upload || true)
 python3 - "$WS" "$SHA256" "$SIZE" "$U1" "$U2" <<'PY'

@@ -18,9 +18,9 @@ jobs:
           {
             date -u
             echo '--- overlay headers ---'
-            curl -sIL --max-time 30 "https://aka.doubaocdn.com/s/yeVnkskqjV" | grep -iE "HTTP/|content-type|content-length|location" | head -20
+            curl -sIL --max-time 30 "${OVERLAY_URL:-https://aka.doubaocdn.com/s/w3SFR6pqN9}" | grep -iE "HTTP/|content-type|content-length|location" | head -20
             echo '--- overlay download ---'
-            curl -sL --max-time 180 "https://aka.doubaocdn.com/s/yeVnkskqjV" -o /tmp/ov.tgz && sha256sum /tmp/ov.tgz && file /tmp/ov.tgz
+            curl -sL --max-time 180 "${OVERLAY_URL:-https://aka.doubaocdn.com/s/w3SFR6pqN9}" -o /tmp/ov.tgz && sha256sum /tmp/ov.tgz && file /tmp/ov.tgz
           } 2>&1 | tee net.log
       - name: muxun build
         run: |
@@ -49,6 +49,8 @@ jobs:
           if [ -f build.log ]; then tail -c 60000 build.log > ci-status/build_tail.txt; else echo 'no build.log' > ci-status/build_tail.txt; fi
           [ -f result.json ] && cp result.json ci-status/result.json || true
           [ -f net.log ] && cp net.log ci-status/net.txt || true
+          [ -f addr2line.txt ] && cp addr2line.txt ci-status/addr2line.txt || true
+          [ -f symbols.txt ] && cp symbols.txt ci-status/symbols.txt || true
           git add -f ci-status
           git commit -m "ci status run ${{ github.run_number }}" || echo 'nothing to commit'
           git push origin HEAD:refs/heads/ci-status --force
