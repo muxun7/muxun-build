@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 木寻整合固件 CI v5：overlay v2 + ninja -k0；日志统一落 build.log，由 workflow 回传 ci-status
+# 木寻整合固件 CI v6：失败时抽取 error 摘要到日志末尾
 set -Eeuo pipefail
 git config --global --add safe.directory '*' 2>/dev/null || true
 
@@ -14,19 +14,32 @@ OUT="$WS/out"
 mkdir -p "$OUT"; : > "$LOG"
 exec > >(tee -a "$LOG") 2>&1
 
-write_json() { # status phase extra_py
+write_json() {
   python3 - "$WS" "$1" "$2" <<'PY'
 import json,sys,os
 ws,st,ph=sys.argv[1:4]
 d={"status":st,"phase":ph}
 try:
-    t=open(os.path.join(ws,'build.log'),'rb').read()[-16000:].decode('utf-8','replace')
+    t=open(os.path.join(ws,'build.log'),'rb').read()[-14000:].decode('utf-8','replace')
     d['log_tail']=t
 except Exception: pass
 json.dump(d,open(os.path.join(ws,'result.json'),'w'),ensure_ascii=False)
 PY
 }
-fail() { local w="$1"; echo "FAIL at $w (line $LINENO)"; write_json fail "$w"; exit 1; }
+fail() {
+  local w="$1"
+  echo "FAIL at $w (line $LINENO)"
+  {
+    echo "===== ERROR SUMMARY ====="
+    grep -nE "FAILED:|fatal error:| error: |undefined reference|ld\.lld:|overflowed|will not fit|region .* full" "$LOG" | head -80 || true
+    echo "===== ERROR CONTEXT ====="
+    grep -n -A5 -B2 -E "fatal error:| error: |undefined reference|overflowed|will not fit" "$LOG" | tail -c 13000 || true
+    echo
+    echo "===== END SUMMARY ====="
+  } >> "$LOG" 2>&1 || true
+  write_json fail "$w"
+  exit 1
+}
 trap 'fail "$BASH_COMMAND"' ERR
 phase(){ echo "=== $1 ==="; write_json running "$1"; }
 
