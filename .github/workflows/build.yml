@@ -50,6 +50,7 @@ jobs:
           [ -f result.json ] && cp result.json ci-status/result.json || true
           [ -f net.log ] && cp net.log ci-status/net.txt || true
           [ -f addr2line.txt ] && cp addr2line.txt ci-status/addr2line.txt || true
+          [ -f disasm_out.txt ] && cp disasm_out.txt ci-status/disasm.txt || true
           [ -f symbols.txt ] && cp symbols.txt ci-status/symbols.txt || true
           git add -f ci-status
           git commit -m "ci status run ${{ github.run_number }}" || echo 'nothing to commit'

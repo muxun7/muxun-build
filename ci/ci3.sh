@@ -97,7 +97,19 @@ SHA256=$(sha256sum "$BIN" | cut -d' ' -f1); SIZE=$(stat -c%s "$BIN")
 # ---- 诊断信息：符号表 + 崩溃地址解析（ci/symbols.txt 每行一个 0x 地址）----
 if [ -f build/xiaozhi.elf ]; then
   xtensa-esp32s3-elf-nm -n --defined-only build/xiaozhi.elf 2>/dev/null \
-    | awk '$2=="t"||$2=="T"{print $1" "$3}' > "$WS/symbols.txt" || true
+    | awk 'NF>=3{print $1" "$2" "$3}' > "$WS/symbols.txt" || true
+  if [ -f "$WS/ci/disasm.txt" ]; then
+    {
+      echo "===== DISASM ====="
+      while read -r s e; do
+        [ -n "$s" ] || continue
+        echo "--- $s .. $e ---"
+        xtensa-esp32s3-elf-objdump -d -C --start-address="$s" --stop-address="$e" build/xiaozhi.elf 2>/dev/null
+      done < "$WS/ci/disasm.txt"
+      echo "===== END DISASM ====="
+    } > "$WS/disasm_out.txt" 2>&1 || true
+    cat "$WS/disasm_out.txt"
+  fi
   if [ -f "$WS/ci/symbols.txt" ]; then
     {
       echo "===== ADDRLINES ====="
