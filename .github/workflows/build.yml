@@ -1,7 +1,10 @@
 name: build
 on:
   push:
-    branches: [main]
+    paths:
+      - 'ci/overlay.env'
+      - 'ci/ci3.sh'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,13 +18,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: network diag
         run: |
-          {
-            date -u
-            echo '--- overlay headers ---'
-            curl -sIL --max-time 30 "${OVERLAY_URL:-https://aka.doubaocdn.com/s/w3SFR6pqN9}" | grep -iE "HTTP/|content-type|content-length|location" | head -20
-            echo '--- overlay download ---'
-            curl -sL --max-time 180 "${OVERLAY_URL:-https://aka.doubaocdn.com/s/w3SFR6pqN9}" -o /tmp/ov.tgz && sha256sum /tmp/ov.tgz && file /tmp/ov.tgz
-          } 2>&1 | tee net.log
+          set -x
+          [ -f ci/overlay.env ] && . ci/overlay.env
+          date -u
+          curl -sL --max-time 180 "$OVERLAY_URL" -o /tmp/ov.tgz
+          sha256sum /tmp/ov.tgz
+          echo "$OVERLAY_SHA  /tmp/ov.tgz" | sha256sum -c -
       - name: muxun build
         run: |
           git config --global --add safe.directory '*' || true

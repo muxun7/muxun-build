@@ -93,6 +93,11 @@ cp build/merged-binary.bin "$OUT/muxun_integrated_v8_merged.bin"
 cp "$LOG" "$OUT/build.log" 2>/dev/null || true
 BIN="$OUT/muxun_integrated_v8_merged.bin"
 SHA256=$(sha256sum "$BIN" | cut -d' ' -f1); SIZE=$(stat -c%s "$BIN")
+# 防止旧构建/诊断构建被误交付：最终整合包不得含 LCD 直刷诊断标记。
+if grep -aq 'MUXUN_LCD_TEST' "$BIN"; then
+  echo "REFUSE_TO_PUBLISH: LCD diagnostic marker found in $BIN"
+  fail diagnostic-marker-present
+fi
 
 # ---- 诊断信息：符号表 + 崩溃地址解析（ci/symbols.txt 每行一个 0x 地址）----
 if [ -f build/xiaozhi.elf ]; then
@@ -126,10 +131,10 @@ fi
 
 U1=$(curl -sS --max-time 300 -F "reqtype=fileupload" -F "fileToUpload=@$BIN" https://catbox.moe/user/api.php || true)
 U2=$(curl -sS --max-time 300 -F "file=@$BIN" https://tmpfiles.org/api/v1/upload || true)
-python3 - "$WS" "$SHA256" "$SIZE" "$U1" "$U2" <<'PY'
+python3 - "$WS" "$SHA256" "$SIZE" "$U1" "$U2" "$SHA" <<'PY'
 import json,sys,os
-ws,sha,size,u1,u2=sys.argv[1:6]
-json.dump({"status":"ok","sha256":sha,"size":int(size),"catbox":u1.strip(),"tmpfiles":u2.strip()},
+ws,sha,size,u1,u2,overlay_sha=sys.argv[1:7]
+json.dump({"status":"ok","sha256":sha,"size":int(size),"overlay_sha":overlay_sha,"catbox":u1.strip(),"tmpfiles":u2.strip()},
           open(os.path.join(ws,'result.json'),'w'),ensure_ascii=False,indent=2)
 PY
 echo "BUILD_OK $SHA256 $SIZE"
