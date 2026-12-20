@@ -14,8 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: download firmware
         env:
-          TMP_URL: https://tmpfiles.org/dl/1797781932.14f959a34a877ab7/wKAMhX6Mj6Jg/muxun_integrated_v8_merged.bin
-          WANT_SHA: 5fd5e63b3730dc73a6c89eb74c8b313ebf7a5720475a5138abe374354703827e
+          TMP_URL: https://tmpfiles.org/dl/1797783569.bb9f61725285c2d5/wXARhMcqv2IR/muxun_integrated_v8_merged.bin
+          WANT_SHA: fda9c61ecb29cc60eb99fc34d32dca47af883541aa9790f5fbe92c33e2348e9a
         run: |
           set -euo pipefail
           mkdir -p fw
@@ -39,5 +39,5 @@ jobs:
           cp pub/firmware/muxun_integrated_v8_merged.bin firmware/
           cp pub/firmware/SHA256SUMS firmware/
           git add firmware
-          git commit -m "firmware v8 merged $WANT_SHA"
+          git commit -m "firmware v8 screenfix $WANT_SHA"
           git push -f origin HEAD:firmware
