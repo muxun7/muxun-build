@@ -1,1 +1,1 @@
-mirror v8 screenfix fda9c61e touch-reset-pin
+mirror v8 lcd diagnostic caff6eaa
