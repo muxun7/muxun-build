@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# 木寻整合固件 CI v6：失败时抽取 error 摘要到日志末尾
+# 木寻整合固件 CI v7：overlay 地址由 ci/overlay.env 管理；失败抽取 error 摘要
 set -Eeuo pipefail
 git config --global --add safe.directory '*' 2>/dev/null || true
 
-URL="https://aka.doubaocdn.com/s/7zijDFseDB"
-SHA="cbad73d2e9bb96fe4bc61d04db365375f931388b0f223dbaff38e010024b60b8"
 COMMIT="8b51b123bcbc4bd7877f5fcab326fb774bff4f78"
-
 WS="${GITHUB_WORKSPACE:-$PWD}"
 XZ="$WS/xiaozhi"
 LOG="$WS/build.log"
@@ -14,14 +11,17 @@ OUT="$WS/out"
 mkdir -p "$OUT"; : > "$LOG"
 exec > >(tee -a "$LOG") 2>&1
 
+[ -f "$WS/ci/overlay.env" ] && . "$WS/ci/overlay.env"
+URL="${OVERLAY_URL:-https://aka.doubaocdn.com/s/w3SFR6pqN9}"
+SHA="${OVERLAY_SHA:-edea69f5c997f28f2acce83248f9a0ac18539b122eb66ae27ce9a79df55f374b}"
+
 write_json() {
   python3 - "$WS" "$1" "$2" <<'PY'
 import json,sys,os
 ws,st,ph=sys.argv[1:4]
 d={"status":st,"phase":ph}
 try:
-    t=open(os.path.join(ws,'build.log'),'rb').read()[-14000:].decode('utf-8','replace')
-    d['log_tail']=t
+    d['log_tail']=open(os.path.join(ws,'build.log'),'rb').read()[-14000:].decode('utf-8','replace')
 except Exception: pass
 json.dump(d,open(os.path.join(ws,'result.json'),'w'),ensure_ascii=False)
 PY
@@ -34,8 +34,7 @@ fail() {
     grep -nE "FAILED:|fatal error:| error: |undefined reference|ld\.lld:|overflowed|will not fit|region .* full" "$LOG" | head -80 || true
     echo "===== ERROR CONTEXT ====="
     grep -n -A5 -B2 -E "fatal error:| error: |undefined reference|overflowed|will not fit" "$LOG" | tail -c 13000 || true
-    echo
-    echo "===== END SUMMARY ====="
+    echo; echo "===== END SUMMARY ====="
   } >> "$LOG" 2>&1 || true
   write_json fail "$w"
   exit 1
