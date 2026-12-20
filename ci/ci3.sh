@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# 木寻整合固件 CI v3：日志落盘 + ci-status 分支 + Artifact + Step Summary
+# 木寻整合固件 CI v4：修复 patch 工作目录；overlay 多次重试；日志/状态全量回传
 set -Eeuo pipefail
+
+git config --global --add safe.directory '*' 2>/dev/null || true
 
 OVERLAY_URL="https://aka.doubaocdn.com/s/yeVnkskqjV"
 OVERLAY_SHA="c18dd887ea1304c85fff2a44ed8b1c98d4215932cb28b410d4a1399fc569d700"
@@ -108,19 +110,23 @@ git fetch --depth 1 origin "$XZ_COMMIT" >>"$LOG" 2>&1 || fail "fetch xiaozhi"
 git checkout -q FETCH_HEAD >>"$LOG" 2>&1 || fail "checkout xiaozhi"
 
 phase "2-overlay"
+OV=/tmp/ov.tgz
 ok=0
-for i in 1 2 3; do
+for i in 1 2 3 4 5; do
   log "download overlay try $i"
-  if curl -fL --retry 2 --connect-timeout 20 --max-time 240 "$OVERLAY_URL" -o /tmp/ov.tgz >>"$LOG" 2>&1; then ok=1; break; fi
+  rm -f "$OV"
+  if curl -fL --retry 2 --connect-timeout 20 --max-time 300 "$OVERLAY_URL" -o "$OV" >>"$LOG" 2>&1; then
+    if echo "$OVERLAY_SHA  $OV" | sha256sum -c - >>"$LOG" 2>&1; then ok=1; break; fi
+  fi
   sleep 3
 done
-[ "$ok" = 1 ] || fail "download overlay"
-file /tmp/ov.tgz >>"$LOG" 2>&1 || true
-echo "$OVERLAY_SHA  /tmp/ov.tgz" | sha256sum -c - >>"$LOG" 2>&1 || fail "overlay sha mismatch"
-mkdir -p /tmp/ov && tar xzf /tmp/ov.tgz -C /tmp/ov || fail "untar overlay"
+[ "$ok" = 1 ] || fail "download/verify overlay"
+mkdir -p /tmp/ov && rm -rf /tmp/ov/* && tar xzf "$OV" -C /tmp/ov || fail "untar overlay"
 cp -a /tmp/ov/components/. "$XZ/components/" || fail "copy balance"
 cp /tmp/ov/balance.defaults "$XZ/balance.defaults" || fail "copy defaults"
-git apply --verbose /tmp/ov/muxun.patch >>"$LOG" 2>&1 || fail "apply patch"
+# 关键：必须在小智源码根目录应用补丁（main/... 相对路径）
+cd "$XZ"
+git apply -p1 --verbose /tmp/ov/muxun.patch >>"$LOG" 2>&1 || fail "apply patch"
 
 phase "3-configure"
 cd "$XZ"
@@ -140,9 +146,11 @@ idf.py -DIDF_TARGET=esp32s3 \
   -DBOARD_NAME=esp32-s3-touch-lcd-1.46 reconfigure >>"$LOG" 2>&1 || fail "idf reconfigure"
 
 phase "4-build"
+cd "$XZ"
 idf.py build >>"$LOG" 2>&1 || fail "idf build"
 
 phase "5-mergebin"
+cd "$XZ"
 idf.py merge-bin >>"$LOG" 2>&1 || fail "merge-bin"
 [ -f build/merged-binary.bin ] || fail "merged bin missing"
 cp build/merged-binary.bin "$OUT/muxun_integrated_v8_merged.bin"
