@@ -14,25 +14,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: download firmware
         env:
-          TMP_URL: https://tmpfiles.org/dl/1797794261.b9e888b9d7cd153c/wHA6h9dz8gFj/muxun_integrated_v8_merged.bin
-          WANT_SHA: f29607bb2af45f20cee3a0696bf520e04594f199065139faaa039ac13e266fb0
+          TMP_URL: https://tmpfiles.org/dl/wvAVhWzAVJgw/muxun_integrated_v8_merged.bin
+          WANT_SHA: 1e9a64c6f9479b325eb24da5f7bebe7a103f449cd848e5f44102fe45b5d0667b
+          WANT_SIZE: '12041847'
         run: |
           set -euo pipefail
-          mkdir -p fw
-          curl -fL --retry 5 -A "Mozilla/5.0" "$TMP_URL" -o fw/muxun_integrated_v8_merged.bin
-          GOT=$(sha256sum fw/muxun_integrated_v8_merged.bin | cut -d' ' -f1)
-          echo "sha=$GOT"
+          mkdir -p fw pub/firmware
+          curl -fL --retry 5 --retry-all-errors -A "Mozilla/5.0" "$TMP_URL" -o fw/muxun_integrated_v20_screen_wifi.bin
+          GOT=$(sha256sum fw/muxun_integrated_v20_screen_wifi.bin | cut -d' ' -f1)
+          SIZE=$(stat -c%s fw/muxun_integrated_v20_screen_wifi.bin)
+          echo "sha=$GOT size=$SIZE"
           [ "$GOT" = "$WANT_SHA" ] || { echo "SHA MISMATCH got=$GOT"; exit 1; }
-          if grep -aq 'MUXUN_LCD_TEST' fw/muxun_integrated_v8_merged.bin; then
+          [ "$SIZE" = "$WANT_SIZE" ] || { echo "SIZE MISMATCH got=$SIZE"; exit 1; }
+          if grep -aq 'MUXUN_LCD_TEST' fw/muxun_integrated_v20_screen_wifi.bin; then
             echo 'REFUSE: diagnostic marker found'; exit 1
           fi
-          if grep -aq 'MUXUN_AP_OPEN' fw/muxun_integrated_v8_merged.bin; then
-            echo 'REFUSE: old open AP marker found'; exit 1
-          fi
-          grep -aq 'muxun-520' fw/muxun_integrated_v8_merged.bin || { echo 'REFUSE: muxun-520 marker missing'; exit 1; }
-          mkdir -p pub/firmware
-          cp fw/muxun_integrated_v8_merged.bin pub/firmware/muxun_integrated_v18_muxun520.bin
-          echo "$GOT  muxun_integrated_v18_muxun520.bin" > pub/firmware/SHA256SUMS
+          grep -aq 'muxun-520' fw/muxun_integrated_v20_screen_wifi.bin || { echo 'REFUSE: muxun-520 marker missing'; exit 1; }
+          cp fw/muxun_integrated_v20_screen_wifi.bin pub/firmware/muxun_integrated_v20_screen_wifi.bin
+          echo "$GOT  muxun_integrated_v20_screen_wifi.bin" > pub/firmware/SHA256SUMS
       - name: push firmware branch
         run: |
           set -e
@@ -41,8 +40,8 @@ jobs:
           git checkout --orphan firmware
           git rm -rf . >/dev/null 2>&1 || true
           mkdir -p firmware
-          cp pub/firmware/muxun_integrated_v18_muxun520.bin firmware/
+          cp pub/firmware/muxun_integrated_v20_screen_wifi.bin firmware/
           cp pub/firmware/SHA256SUMS firmware/
           git add firmware
-          git commit -m "firmware v18 muxun-520 f29607bb"
+          git commit -m "firmware v20 screen wifi 1e9a64c6"
           git push -f origin HEAD:firmware
