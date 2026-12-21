@@ -38,22 +38,18 @@ jobs:
           mkdir -p /tmp/pub/firmware
           cp "$SRC" /tmp/pub/firmware/muxun_integrated_v21_swipe_xiaozhi_wifi.bin
           echo "$WANT_SHA  muxun_integrated_v21_swipe_xiaozhi_wifi.bin" > /tmp/pub/firmware/SHA256SUMS
+          ls -l /tmp/pub/firmware
       - name: push firmware branch
         run: |
           set -euo pipefail
           git config user.email "ci@muxun.local"
           git config user.name "muxun-ci"
-          git fetch origin firmware || true
-          if git show-ref --verify --quiet refs/remotes/origin/firmware; then
-            git checkout -B firmware origin/firmware
-          else
-            git checkout --orphan firmware
-            git rm -rf . >/dev/null 2>&1 || true
-          fi
+          git checkout --orphan firmware-pub-v21
+          git rm -rf . >/dev/null 2>&1 || true
           mkdir -p firmware
-          git rm -f firmware/*.bin firmware/SHA256SUMS >/dev/null 2>&1 || true
           cp /tmp/pub/firmware/muxun_integrated_v21_swipe_xiaozhi_wifi.bin firmware/
           cp /tmp/pub/firmware/SHA256SUMS firmware/
           git add firmware
-          git commit -m "firmware v21 swipe xiaozhi wifi 93c25335" || echo 'nothing to commit'
-          git push origin HEAD:firmware
+          git status --short
+          git commit -m "firmware v21 swipe xiaozhi wifi 93c25335"
+          git push -f origin HEAD:firmware
