@@ -1,2 +1,2 @@
-v20 screen wifi 1e9a64c6f9479b325eb24da5f7bebe7a103f449cd848e5f44102fe45b5d0667b
-requested_at=2026-12-21T06:52:00Z
+v20 screen wifi artifact retry=2 sha=1e9a64c6f9479b325eb24da5f7bebe7a103f449cd848e5f44102fe45b5d0667b run=50741930481
+requested_at=2026-12-21T06:56:00Z

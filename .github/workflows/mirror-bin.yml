@@ -6,35 +6,42 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 jobs:
   mirror:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: download firmware
-        env:
-          TMP_URL: https://tmpfiles.org/dl/wvAVhWzAVJgw/muxun_integrated_v8_merged.bin
-          WANT_SHA: 1e9a64c6f9479b325eb24da5f7bebe7a103f449cd848e5f44102fe45b5d0667b
-          WANT_SIZE: '12041847'
+      - name: download v20 actions artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: muxun-firmware
+          path: fw-artifact
+          run-id: '50741930481'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: verify firmware
         run: |
           set -euo pipefail
-          mkdir -p fw pub/firmware
-          curl -fL --retry 5 --retry-all-errors -A "Mozilla/5.0" "$TMP_URL" -o fw/muxun_integrated_v20_screen_wifi.bin
-          GOT=$(sha256sum fw/muxun_integrated_v20_screen_wifi.bin | cut -d' ' -f1)
-          SIZE=$(stat -c%s fw/muxun_integrated_v20_screen_wifi.bin)
-          echo "sha=$GOT size=$SIZE"
-          [ "$GOT" = "$WANT_SHA" ] || { echo "SHA MISMATCH got=$GOT"; exit 1; }
-          [ "$SIZE" = "$WANT_SIZE" ] || { echo "SIZE MISMATCH got=$SIZE"; exit 1; }
-          if grep -aq 'MUXUN_LCD_TEST' fw/muxun_integrated_v20_screen_wifi.bin; then
-            echo 'REFUSE: diagnostic marker found'; exit 1
-          fi
-          grep -aq 'muxun-520' fw/muxun_integrated_v20_screen_wifi.bin || { echo 'REFUSE: muxun-520 marker missing'; exit 1; }
-          cp fw/muxun_integrated_v20_screen_wifi.bin pub/firmware/muxun_integrated_v20_screen_wifi.bin
-          echo "$GOT  muxun_integrated_v20_screen_wifi.bin" > pub/firmware/SHA256SUMS
+          find fw-artifact -type f -printf '%p %s bytes\n'
+          WANT_SHA=1e9a64c6f9479b325eb24da5f7bebe7a103f449cd848e5f44102fe45b5d0667b
+          WANT_SIZE=12041847
+          SRC=''
+          while IFS= read -r f; do
+            sz=$(stat -c%s "$f")
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            echo "candidate=$f size=$sz sha=$sha"
+            if [ "$sz" = "$WANT_SIZE" ] && [ "$sha" = "$WANT_SHA" ]; then SRC="$f"; fi
+          done < <(find fw-artifact -type f)
+          [ -n "$SRC" ] || { echo 'verified bin not found in artifact'; exit 1; }
+          if grep -aq 'MUXUN_LCD_TEST' "$SRC"; then echo 'REFUSE diagnostic marker'; exit 1; fi
+          grep -aq 'muxun-520' "$SRC" || { echo 'REFUSE muxun-520 marker missing'; exit 1; }
+          mkdir -p pub/firmware
+          cp "$SRC" pub/firmware/muxun_integrated_v20_screen_wifi.bin
+          echo "$WANT_SHA  muxun_integrated_v20_screen_wifi.bin" > pub/firmware/SHA256SUMS
       - name: push firmware branch
         run: |
-          set -e
+          set -euo pipefail
           git config user.email "ci@muxun.local"
           git config user.name "muxun-ci"
           git checkout --orphan firmware
