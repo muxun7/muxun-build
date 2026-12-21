@@ -1,0 +1,59 @@
+name: mirror-v21
+on:
+  push:
+    paths:
+      - 'ci/mirror-v21-request.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download v21 actions artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: muxun-firmware
+          path: fw-artifact
+          run-id: '50836315026'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: verify firmware
+        run: |
+          set -euo pipefail
+          find fw-artifact -type f -printf '%p %s bytes\n'
+          WANT_SHA=93c25335d7bd120b367742696ecfe225568ad3281f8781582be2f6ac87601aff
+          WANT_SIZE=12041847
+          SRC=''
+          while IFS= read -r f; do
+            sz=$(stat -c%s "$f")
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            echo "candidate=$f size=$sz sha=$sha"
+            if [ "$sz" = "$WANT_SIZE" ] && [ "$sha" = "$WANT_SHA" ]; then SRC="$f"; fi
+          done < <(find fw-artifact -type f -name '*.bin')
+          [ -n "$SRC" ] || { echo 'verified v21 bin not found in artifact'; exit 1; }
+          if grep -aq 'MUXUN_LCD_TEST' "$SRC"; then echo 'REFUSE diagnostic marker'; exit 1; fi
+          mkdir -p /tmp/pub/firmware
+          cp "$SRC" /tmp/pub/firmware/muxun_integrated_v21_swipe_xiaozhi_wifi.bin
+          echo "$WANT_SHA  muxun_integrated_v21_swipe_xiaozhi_wifi.bin" > /tmp/pub/firmware/SHA256SUMS
+      - name: push firmware branch
+        run: |
+          set -euo pipefail
+          git config user.email "ci@muxun.local"
+          git config user.name "muxun-ci"
+          git fetch origin firmware || true
+          if git show-ref --verify --quiet refs/remotes/origin/firmware; then
+            git checkout -B firmware origin/firmware
+          else
+            git checkout --orphan firmware
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          mkdir -p firmware
+          git rm -f firmware/*.bin firmware/SHA256SUMS >/dev/null 2>&1 || true
+          cp /tmp/pub/firmware/muxun_integrated_v21_swipe_xiaozhi_wifi.bin firmware/
+          cp /tmp/pub/firmware/SHA256SUMS firmware/
+          git add firmware
+          git commit -m "firmware v21 swipe xiaozhi wifi 93c25335" || echo 'nothing to commit'
+          git push origin HEAD:firmware
