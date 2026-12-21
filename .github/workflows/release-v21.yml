@@ -1,0 +1,51 @@
+name: release-v21
+on:
+  push:
+    paths:
+      - 'ci/release-v21-request.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download v21 actions artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: muxun-firmware
+          path: fw-artifact
+          run-id: '50836315026'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: verify firmware
+        run: |
+          set -euo pipefail
+          find fw-artifact -type f -printf '%p %s bytes\n'
+          WANT_SHA=93c25335d7bd120b367742696ecfe225568ad3281f8781582be2f6ac87601aff
+          WANT_SIZE=12041847
+          SRC=''
+          while IFS= read -r f; do
+            sz=$(stat -c%s "$f")
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            echo "candidate=$f size=$sz sha=$sha"
+            if [ "$sz" = "$WANT_SIZE" ] && [ "$sha" = "$WANT_SHA" ]; then SRC="$f"; fi
+          done < <(find fw-artifact -type f -name '*.bin')
+          [ -n "$SRC" ] || { echo 'verified v21 bin not found'; exit 1; }
+          if grep -aq 'MUXUN_LCD_TEST' "$SRC"; then echo 'REFUSE diagnostic marker'; exit 1; fi
+          mkdir -p pub
+          cp "$SRC" pub/muxun_integrated_v21_swipe_xiaozhi_wifi.bin
+          echo "$WANT_SHA  muxun_integrated_v21_swipe_xiaozhi_wifi.bin" > pub/SHA256SUMS
+      - name: publish github release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: v21-swipe-93c25335
+        run: |
+          set -euo pipefail
+          BIN=pub/muxun_integrated_v21_swipe_xiaozhi_wifi.bin
+          NOTES='木寻 v21：中间 AI、左侧动平衡、右侧蚂蚁 BMS 三页滑动；恢复 Xiaozhi WiFi 配网命名。merged bin 烧录偏移 0x0。SHA256 93c25335d7bd120b367742696ecfe225568ad3281f8781582be2f6ac87601aff'
+          gh release create "$TAG" "$BIN" pub/SHA256SUMS --title "muxun v21 swipe xiaozhi wifi" --notes "$NOTES" \
+            || gh release upload "$TAG" "$BIN" pub/SHA256SUMS --clobber
+          echo RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
