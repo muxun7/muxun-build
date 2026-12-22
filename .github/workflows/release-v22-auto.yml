@@ -1,4 +1,4 @@
-name: release-v22-auto
+name: release-v23-auto
 on:
   workflow_run:
     workflows: ["build"]
@@ -37,8 +37,8 @@ jobs:
             exit 1
           fi
           mkdir -p pub
-          cp "$SRC" pub/muxun_integrated_v22_touch_wifi.bin
-          printf '%s  muxun_integrated_v22_touch_wifi.bin\n' "$SHA" > pub/SHA256SUMS
+          cp "$SRC" pub/muxun_integrated_v23_character_dial.bin
+          printf '%s  muxun_integrated_v23_character_dial.bin\n' "$SHA" > pub/SHA256SUMS
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
           echo "size=$SIZE" >> "$GITHUB_OUTPUT"
       - name: publish GitHub release
@@ -49,10 +49,10 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           set -euo pipefail
-          TAG="v22-touch-${SHA:0:8}"
-          BIN=pub/muxun_integrated_v22_touch_wifi.bin
-          NOTES="木寻 v22：在 v21 三页滑动基础上增加圆屏触摸 WiFi 扫描/密码键盘配网。merged bin 烧录偏移 0x0。大小 ${SIZE}，SHA256 ${SHA}。Actions run ${RUN_ID}"
+          TAG="v23-dial-${SHA:0:8}"
+          BIN=pub/muxun_integrated_v23_character_dial.bin
+          NOTES="木寻 v23：在 v22 触摸配网基础上增加按需加载的角色居中表盘，并延迟创建 WiFi 键盘界面。merged bin 烧录偏移 0x0。大小 ${SIZE}，SHA256 ${SHA}。Actions run ${RUN_ID}"
           gh release create "$TAG" "$BIN" pub/SHA256SUMS \
-            --title "muxun v22 touch wifi" --notes "$NOTES" \
+            --title "muxun v23 character dial" --notes "$NOTES" \
             || gh release upload "$TAG" "$BIN" pub/SHA256SUMS --clobber
           echo "RELEASE_URL=https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
