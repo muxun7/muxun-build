@@ -1,0 +1,68 @@
+name: republish-wake-font-68
+on:
+  push:
+    paths:
+      - '.github/workflows/republish-wake-font-68.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: wait for build run 68
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          gh run wait 51142213809 -R "$GITHUB_REPOSITORY" --exit-status
+          echo "wait exit=$?; release step may still be red while artifact is usable"
+          exit 0
+      - name: download run 68 firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ok=0
+          for i in $(seq 1 12); do
+            rm -rf fw
+            if gh run download 51142213809 -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw; then
+              if find fw -type f -name '*.bin' | grep -q .; then ok=1; break; fi
+            fi
+            echo "artifact not ready try $i"; sleep 15
+          done
+          test "$ok" = 1
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          DST="muxun_integrated_v24.3.12_font_wake_run68.bin"
+          cp "$SRC" "$DST"
+          SZ="$(stat -c%s "$DST")"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          echo "firmware=$DST size=$SZ sha256=$SHA"
+          test "$SZ" -gt 1000000
+          strings "$DST" | grep -m1 'muxun v24.3.12-font-wake'
+          sha256sum "$DST" > "$DST.sha256"
+          {
+            echo "muxun v24.3.12-font-wake"
+            echo "source run: https://github.com/$GITHUB_REPOSITORY/actions/runs/51142213809"
+            echo "size=$SZ"
+            echo "sha256=$SHA"
+            echo "flash_address=0x0"
+          } > "$DST.meta.txt"
+          TAG="firmware-v24.3.12-run68"
+          NOTES="muxun v24.3.12-font-wake merged firmware from Actions run #68. Fixes stale subtitle font pointer after SetTheme; delayed MultiNet arm and wake result guards retained. Flash from 0x0."
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --clobber
