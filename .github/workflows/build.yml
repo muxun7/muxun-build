@@ -94,3 +94,27 @@ jobs:
           name: muxun-firmware
           path: out/*
           if-no-files-found: ignore
+      - name: publish stable release asset
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC="out/muxun_integrated_v8_merged.bin"
+          DST="out/muxun_integrated_v24.3.10_wake_safe.bin"
+          test -f "$SRC"
+          cp "$SRC" "$DST"
+          (
+            cd out
+            sha256sum "muxun_integrated_v24.3.10_wake_safe.bin" > "muxun_integrated_v24.3.10_wake_safe.sha256"
+          )
+          TAG="firmware-v24.3.10-${GITHUB_SHA::7}"
+          NOTES="muxun v24.3.10-wake-safe merged firmware; flash at 0x0. BOOT key chat retained; always-on MultiNet wake disabled as crash mitigation."
+          gh release create "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.10_wake_safe.sha256" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.10_wake_safe.sha256" \
+            --clobber
