@@ -1,0 +1,4 @@
+v24.3.8 face-only + LVGL lock
+sha256=9bcfddaaf119e0e298fee3bff9f0cafb8abe38ca96b838827401f4cc1cd6dfd8
+size=12041847
+overlay=c9bb8fb8aa7bbf8f543086e61fa01d6c459f72d1abe371af5a4298c35cbb84ed
