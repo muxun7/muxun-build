@@ -1,0 +1,4 @@
+commit=34df8b70deb64a15fbb3340207ee58d13e4ef6cb
+sha256=6ad30a373b0ea42696b8080ddcc0790abfad66d9522a4a3082f54f1dda28d521
+size=12041847
+name=muxun_integrated_v24.3_dialogue_touch_wake.bin
