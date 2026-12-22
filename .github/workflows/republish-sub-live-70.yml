@@ -1,0 +1,90 @@
+name: republish-sub-live-70
+on:
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Actions run id
+        required: true
+        type: string
+      run_number:
+        description: Actions run number
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: resolve run
+        id: runinfo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            RID="${{ github.event.workflow_run.id }}"
+            RN="${{ github.event.workflow_run.run_number }}"
+            SHA="${{ github.event.workflow_run.head_sha }}"
+          else
+            RID="${{ inputs.run_id }}"
+            RN="${{ inputs.run_number }}"
+            SHA="manual"
+          fi
+          echo "rid=$RID" >> "$GITHUB_OUTPUT"
+          echo "rn=$RN" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "run=$RID number=$RN sha=$SHA"
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RID="${{ steps.runinfo.outputs.rid }}"
+          ok=0
+          for i in $(seq 1 30); do
+            rm -rf fw
+            if gh run download "$RID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw; then
+              if find fw -type f -name '*.bin' | grep -q .; then ok=1; break; fi
+            fi
+            sleep 15
+          done
+          test "$ok" = 1
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RN="${{ steps.runinfo.outputs.rn }}"
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          DST="muxun_integrated_v24.3.14_sub_live_run${RN}.bin"
+          cp "$SRC" "$DST"
+          SZ="$(stat -c%s "$DST")"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          test "$SZ" -gt 10000000
+          strings -a "$DST" > firmware.strings
+          grep -q 'muxun v24.3.14-sub-live' firmware.strings
+          sha256sum "$DST" > "$DST.sha256"
+          {
+            echo "muxun v24.3.14-sub-live"
+            echo "source run: https://github.com/$GITHUB_REPOSITORY/actions/runs/${{ steps.runinfo.outputs.rid }}"
+            echo "size=$SZ"
+            echo "sha256=$SHA"
+            echo "flash_address=0x0"
+            echo "persistent wake word + scrollable subtitles + blink/talk frames + mood halo"
+          } > "$DST.meta.txt"
+          TAG="firmware-v24.3.14-run${RN}"
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title "$TAG" \
+            --notes "muxun v24.3.14-sub-live merged firmware from Actions run $RN. Flash from 0x0." || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
