@@ -1,0 +1,53 @@
+name: mirror-v24-bin
+on:
+  push:
+    paths:
+      - 'ci/mirror-v24-request.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download v24 actions artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: muxun-firmware
+          path: fw-artifact
+          run-id: '51021864234'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: verify firmware
+        run: |
+          set -euo pipefail
+          find fw-artifact -type f -printf '%p %s bytes\n'
+          WANT_SHA=c2c9ce2e25fd6da256ac8851831da6a1892536c9b693fda66deb62c9470cd7cb
+          WANT_SIZE=12041847
+          SRC=''
+          while IFS= read -r f; do
+            sz=$(stat -c%s "$f")
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            echo "candidate=$f size=$sz sha=$sha"
+            if [ "$sz" = "$WANT_SIZE" ] && [ "$sha" = "$WANT_SHA" ]; then SRC="$f"; fi
+          done < <(find fw-artifact -type f)
+          [ -n "$SRC" ] || { echo 'verified bin not found in artifact'; exit 1; }
+          if grep -aq 'MUXUN_LCD_TEST' "$SRC"; then echo 'REFUSE diagnostic marker'; exit 1; fi
+          mkdir -p pub/firmware
+          cp "$SRC" pub/firmware/muxun_integrated_v24_ai_text_nav_swipe.bin
+          echo "$WANT_SHA  muxun_integrated_v24_ai_text_nav_swipe.bin" > pub/firmware/SHA256SUMS
+      - name: push firmware branch
+        run: |
+          set -euo pipefail
+          git config user.email "ci@muxun.local"
+          git config user.name "muxun-ci"
+          git checkout --orphan firmware-v24-c2c9ce2e
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p firmware
+          cp pub/firmware/muxun_integrated_v24_ai_text_nav_swipe.bin firmware/
+          cp pub/firmware/SHA256SUMS firmware/
+          git add firmware
+          git commit -m "firmware v24 c2c9ce2e"
+          git push -f origin HEAD:firmware-v24-c2c9ce2e
