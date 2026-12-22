@@ -1,0 +1,58 @@
+name: mirror-v2432-bin
+on:
+  push:
+    paths:
+      - 'ci/mirror-v2432-request.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download v24.3.2 actions artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          COMMIT=891a5b513cf214feb1e84e9752a1f9781fb04f75
+          RUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${COMMIT}&status=success&per_page=10" --jq '.workflow_runs[] | select(.name == "build" or .path == ".github/workflows/build.yml") | .id' | head -n1)
+          if [ -z "${RUN_ID:-}" ]; then
+            RUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${COMMIT}&status=success&per_page=10" --jq '.workflow_runs[0].id')
+          fi
+          echo "RUN_ID=$RUN_ID"
+          test -n "$RUN_ID"
+          gh run download "$RUN_ID" -n muxun-firmware -D fw-artifact
+          find fw-artifact -type f -printf '%p %s bytes\n'
+      - name: verify firmware
+        run: |
+          set -euo pipefail
+          WANT_SHA=bb3af8b37f8d342b665a0da9c58b70eebd6dd0a80edad5587e635ba0059bd494
+          WANT_SIZE=12041847
+          SRC=''
+          while IFS= read -r f; do
+            sz=$(stat -c%s "$f")
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            echo "candidate=$f size=$sz sha=$sha"
+            if [ "$sz" = "$WANT_SIZE" ] && [ "$sha" = "$WANT_SHA" ]; then SRC="$f"; fi
+          done < <(find fw-artifact -type f)
+          [ -n "$SRC" ] || { echo 'verified bin not found in artifact'; exit 1; }
+          mkdir -p pub/firmware
+          cp "$SRC" pub/firmware/muxun_integrated_v24.3.2_main_patch.bin
+          echo "$WANT_SHA  muxun_integrated_v24.3.2_main_patch.bin" > pub/firmware/SHA256SUMS
+      - name: push firmware branch
+        run: |
+          set -euo pipefail
+          git config user.email "ci@muxun.local"
+          git config user.name "muxun-ci"
+          git checkout --orphan firmware-v2432-bb3af8b3
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p firmware
+          cp pub/firmware/muxun_integrated_v24.3.2_main_patch.bin firmware/
+          cp pub/firmware/SHA256SUMS firmware/
+          git add firmware
+          git commit -m "firmware v24.3.2 bb3af8b3"
+          git push -f origin HEAD:firmware-v2432-bb3af8b3
