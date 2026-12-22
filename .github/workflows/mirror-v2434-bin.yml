@@ -1,0 +1,63 @@
+name: mirror-v2434-bin
+on:
+  push:
+    paths:
+      - 'ci/mirror-v2434-request.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download v24.3.4 actions artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RUN_ID=''
+          for COMMIT in 64f20b491f3241fca1e09f56d748d4be97fe70a8 5234f47d4b62b76c6eaf677efed46e97cfb123f7; do
+            echo "query commit $COMMIT"
+            RUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${COMMIT}&status=success&per_page=10" --jq '.workflow_runs[] | select(.name == "build" or .path == ".github/workflows/build.yml") | .id' | head -n1 || true)
+            [ -n "$RUN_ID" ] && break
+          done
+          if [ -z "${RUN_ID:-}" ]; then
+            RUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?status=success&per_page=20" --jq '.workflow_runs[] | select(.name == "build" or .path == ".github/workflows/build.yml") | .id' | head -n1)
+          fi
+          echo "RUN_ID=$RUN_ID"
+          test -n "$RUN_ID"
+          rm -rf fw-artifact
+          gh run download "$RUN_ID" -n muxun-firmware -D fw-artifact
+          find fw-artifact -type f -printf '%p %s bytes\n'
+      - name: verify firmware
+        run: |
+          set -euo pipefail
+          WANT_SHA=c2b257e0774022344fc4c1a1b8f9bdb126f4831946685dad84819df0ed08b7ad
+          WANT_SIZE=12041847
+          SRC=''
+          while IFS= read -r f; do
+            sz=$(stat -c%s "$f")
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            echo "candidate=$f size=$sz sha=$sha"
+            if [ "$sz" = "$WANT_SIZE" ] && [ "$sha" = "$WANT_SHA" ]; then SRC="$f"; fi
+          done < <(find fw-artifact -type f)
+          [ -n "$SRC" ] || { echo 'verified bin not found in artifact'; exit 1; }
+          mkdir -p pub/firmware
+          cp "$SRC" pub/firmware/muxun_integrated_v24.3.4_lazy_float.bin
+          echo "$WANT_SHA  muxun_integrated_v24.3.4_lazy_float.bin" > pub/firmware/SHA256SUMS
+      - name: push firmware branch
+        run: |
+          set -euo pipefail
+          git config user.email "ci@muxun.local"
+          git config user.name "muxun-ci"
+          git checkout --orphan firmware-v2434-c2b257e0
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p firmware
+          cp pub/firmware/muxun_integrated_v24.3.4_lazy_float.bin firmware/
+          cp pub/firmware/SHA256SUMS firmware/
+          git add firmware
+          git commit -m "firmware v24.3.4 c2b257e0"
+          git push -f origin HEAD:firmware-v2434-c2b257e0
