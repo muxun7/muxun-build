@@ -1,0 +1,76 @@
+name: publish-firmware-artifact
+on:
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          echo "source run=$RUN_ID conclusion=${{ github.event.workflow_run.conclusion }}"
+          gh run download "$RUN_ID" \
+            -R "$GITHUB_REPOSITORY" \
+            -n muxun-firmware \
+            -D fw || {
+              echo "muxun-firmware artifact not available; nothing to publish"
+              exit 0
+            }
+          find fw -maxdepth 2 -type f -printf '%p %s bytes\n'
+      - name: verify and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1 || true)"
+          if [ -z "$SRC" ]; then
+            echo "No merged bin found; skipping release."
+            exit 0
+          fi
+          SZ="$(stat -c%s "$SRC")"
+          if [ "$SZ" -lt 1000000 ]; then
+            echo "Firmware too small ($SZ bytes); refusing to publish."
+            exit 1
+          fi
+          RAW_VER="$(strings "$SRC" | grep -m1 -oE 'muxun v[0-9A-Za-z._-]+' || true)"
+          VER="${RAW_VER#muxun }"
+          if [ -z "$VER" ]; then
+            VER="unknown-run${RUN_NUMBER}"
+          fi
+          SAFE_VER="$(printf '%s' "$VER" | tr -c 'A-Za-z0-9._-' '_')"
+          DST="muxun_integrated_${SAFE_VER}.bin"
+          cp "$SRC" "$DST"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          sha256sum "$DST" > "${DST}.sha256"
+          cat > "${DST}.meta.txt" <<EOF
+          version=$VER
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/$RUN_ID
+          source_conclusion=$CONCLUSION
+          head_sha=$HEAD_SHA
+          flash_address=0x0
+          EOF
+          echo "Publishing $DST size=$SZ sha256=$SHA"
+          TAG="firmware-${SAFE_VER}-run${RUN_NUMBER}"
+          NOTES="muxun $VER merged firmware from CI run #$RUN_NUMBER. Flash from 0x0. Source conclusion: $CONCLUSION."
+          gh release create "$TAG" \
+            "$DST" "${DST}.sha256" "${DST}.meta.txt" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" "${DST}.sha256" "${DST}.meta.txt" \
+            --clobber
