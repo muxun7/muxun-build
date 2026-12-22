@@ -1,0 +1,4 @@
+commit=d70a39971dd9d9481e27f551e4864b10a6f53049
+sha256=760cbf19c72cd84eb936a7ebe415668b7f1c28b6eee9765130f3520b29b89498
+size=12041847
+name=muxun_integrated_v24.3.1_ai_avatar_zorder.bin
