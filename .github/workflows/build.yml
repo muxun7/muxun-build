@@ -17,13 +17,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: network diag
+        continue-on-error: true
         run: |
           set -x
           [ -f ci/overlay.env ] && . ci/overlay.env
           date -u
-          curl -sL --max-time 180 "$OVERLAY_URL" -o /tmp/ov.tgz
-          sha256sum /tmp/ov.tgz
-          echo "$OVERLAY_SHA  /tmp/ov.tgz" | sha256sum -c -
+          ok=0
+          for i in 1 2 3 4 5; do
+            echo "network overlay try $i"
+            rm -f /tmp/ov.tgz
+            if curl -fL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 300 "$OVERLAY_URL" -o /tmp/ov.tgz; then
+              if [ -f /tmp/ov.tgz ] && echo "$OVERLAY_SHA  /tmp/ov.tgz" | sha256sum -c -; then
+                ok=1
+                break
+              fi
+            fi
+            sleep 5
+          done
+          if [ "$ok" != 1 ]; then
+            echo "network diag could not download overlay; ci3.sh will perform its own retries"
+            exit 0
+          fi
       - name: muxun build
         run: |
           git config --global --add safe.directory '*' || true
@@ -56,7 +70,14 @@ jobs:
           [ -f symbols.txt ] && cp symbols.txt ci-status/symbols.txt || true
           git add -f ci-status
           git commit -m "ci status run ${{ github.run_number }}" || echo 'nothing to commit'
-          git push origin HEAD:refs/heads/ci-status --force
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:refs/heads/ci-status --force; then
+              exit 0
+            fi
+            echo "ci-status push try $i failed; retrying"
+            sleep 5
+          done
+          exit 1
       - name: upload build log
         if: always()
         uses: actions/upload-artifact@v4
