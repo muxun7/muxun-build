@@ -1,0 +1,54 @@
+name: mirror-v2439-bin
+on:
+  push:
+    paths:
+      - 'ci/mirror-v2439-request.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and verify v24.3.9 artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          WANT_SHA=08717fab107a06dd526b1fae0da8976d5e86db870108c52a754b8cef0b744c10
+          WANT_SIZE=12041847
+          mapfile -t RUN_IDS < <(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?status=success&per_page=30" --jq '.workflow_runs[] | select(.name == "build" or .path == ".github/workflows/build.yml") | .id')
+          SRC=''
+          for RUN_ID in "${RUN_IDS[@]}"; do
+            echo "try run $RUN_ID"
+            rm -rf fw-artifact
+            if ! gh run download "$RUN_ID" -n muxun-firmware -D fw-artifact; then continue; fi
+            find fw-artifact -type f -printf '%p %s bytes\n'
+            while IFS= read -r f; do
+              sz=$(stat -c%s "$f")
+              sha=$(sha256sum "$f" | cut -d' ' -f1)
+              echo "candidate=$f size=$sz sha=$sha"
+              if [ "$sz" = "$WANT_SIZE" ] && [ "$sha" = "$WANT_SHA" ]; then SRC="$f"; fi
+            done < <(find fw-artifact -type f)
+            [ -n "$SRC" ] && break
+          done
+          [ -n "$SRC" ] || { echo 'verified v24.3.9 bin not found'; exit 1; }
+          mkdir -p pub/firmware
+          cp "$SRC" pub/firmware/muxun_integrated_v24.3.9_safe.bin
+          echo "$WANT_SHA  muxun_integrated_v24.3.9_safe.bin" > pub/firmware/SHA256SUMS
+      - name: push firmware branch
+        run: |
+          set -euo pipefail
+          git config user.email "ci@muxun.local"
+          git config user.name "muxun-ci"
+          git checkout --orphan firmware-v2439-08717fab
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p firmware
+          cp pub/firmware/muxun_integrated_v24.3.9_safe.bin firmware/
+          cp pub/firmware/SHA256SUMS firmware/
+          git add firmware
+          git commit -m "firmware v24.3.9 08717fab"
+          git push -f origin HEAD:firmware-v2439-08717fab
