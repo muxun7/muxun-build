@@ -1,0 +1,53 @@
+name: republish-wake-safe-66
+on:
+  push:
+    paths:
+      - '.github/workflows/republish-wake-safe-66.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download run 66 firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51122252440 \
+            -R "$GITHUB_REPOSITORY" \
+            -n muxun-firmware \
+            -D fw
+          find fw -maxdepth 2 -type f -printf '%p %s bytes\n'
+      - name: verify and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          DST="muxun_integrated_v24.3.10_wake_safe_run66.bin"
+          cp "$SRC" "$DST"
+          SZ="$(stat -c%s "$DST")"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          echo "firmware=$DST size=$SZ sha256=$SHA"
+          test "$SZ" = "12041847"
+          sha256sum "$DST" > "$DST.sha256"
+          {
+            echo "muxun v24.3.10-wake-safe"
+            echo "source run: https://github.com/$GITHUB_REPOSITORY/actions/runs/51122252440"
+            echo "size=$SZ"
+            echo "sha256=$SHA"
+          } > "$DST.meta.txt"
+          TAG="firmware-v24.3.10-run66"
+          NOTES="muxun v24.3.10-wake-safe merged firmware from Actions run #66. Flash from 0x0. BOOT-key chat retained; always-on MultiNet wake disabled as crash mitigation."
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --clobber
