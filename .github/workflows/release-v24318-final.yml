@@ -1,0 +1,61 @@
+name: release-v24318-final
+on:
+  push:
+    paths:
+      - '.github/workflows/release-v24318-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download build artifact and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: 7b9de1fa475446424c84e033272ccee686151406
+          EXPECTED_SHA256: 0f75e3911aec75d37b34f533aaa3b2e3bc6ff2bb423682d5f73d42f0a8fdfb5e
+          EXPECTED_SIZE: '12041847'
+        run: |
+          set -euo pipefail
+          RUN_ID=""
+          for i in $(seq 1 20); do
+            RUN_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${SOURCE_SHA}&per_page=20")
+            RUN_ID=$(printf '%s' "$RUN_JSON" | python3 -c 'import json,sys; d=json.load(sys.stdin); rs=[r for r in d.get("workflow_runs",[]) if r.get("name")=="build"]; print(rs[0]["id"] if rs else "")')
+            STATUS=$(printf '%s' "$RUN_JSON" | python3 -c 'import json,sys; d=json.load(sys.stdin); rs=[r for r in d.get("workflow_runs",[]) if r.get("name")=="build"]; print((rs[0].get("status")+":"+str(rs[0].get("conclusion"))) if rs else "missing")')
+            echo "source run: ${RUN_ID:-none} $STATUS"
+            if [ -n "$RUN_ID" ] && [[ "$STATUS" == completed:* ]]; then break; fi
+            sleep 5
+          done
+          test -n "$RUN_ID"
+          rm -rf artifact out
+          mkdir -p artifact out
+          gh run download "$RUN_ID" -n muxun-firmware -D artifact
+          find artifact -type f -maxdepth 4 -printf '%p %s\n'
+          SRC=$(find artifact -type f -name 'muxun_integrated_v8_merged.bin' -size "${EXPECTED_SIZE}c" | head -1)
+          test -n "$SRC"
+          ACTUAL_SHA=$(sha256sum "$SRC" | awk '{print $1}')
+          echo "sha=$ACTUAL_SHA"
+          test "$ACTUAL_SHA" = "$EXPECTED_SHA256"
+          strings "$SRC" | grep -F 'muxun v24.3.18-wifi-touch-avatar' >/dev/null
+          strings "$SRC" | grep -F 'muxun7' >/dev/null
+          DST="out/muxun_integrated_v24.3.18_wifi_touch_avatar.bin"
+          cp "$SRC" "$DST"
+          (
+            cd out
+            sha256sum "muxun_integrated_v24.3.18_wifi_touch_avatar.bin" > "muxun_integrated_v24.3.18_wifi_touch_avatar.bin.sha256"
+          )
+          TAG="firmware-v24.3.18-wifi-touch-avatar-${RUN_ID}"
+          NOTES="muxun v24.3.18 integrated merged firmware. Flash at 0x0. Includes factory Wi-Fi muxun7/88888888, expanded touch hit areas, ANT BMS endpoint/CCCD/write fallback diagnostics, and avatar blink/nod/sway/glance/talk/neutral motion. SHA256 $EXPECTED_SHA256."
+          gh release create "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.18_wifi_touch_avatar.bin.sha256" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.18_wifi_touch_avatar.bin.sha256" \
+            --clobber
+          echo "RELEASE_TAG=$TAG"
