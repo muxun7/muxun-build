@@ -1,0 +1,63 @@
+name: republish-bms-layout-72
+on:
+  push:
+    paths:
+      - '.github/workflows/republish-bms-layout-72.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: download successful firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RID=51253932362
+          for i in $(seq 1 20); do
+            rm -rf fw
+            if gh run download "$RID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw; then
+              if find fw -type f -name '*.bin' | grep -q .; then
+                echo "downloaded on try $i"
+                find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+                exit 0
+              fi
+            fi
+            sleep 10
+          done
+          echo 'firmware artifact unavailable' >&2
+          exit 1
+      - name: verify and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          DST="muxun_integrated_v24.3.16_bms_layout.bin"
+          cp "$SRC" "$DST"
+          SZ="$(stat -c%s "$DST")"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          test "$SZ" = "12041847"
+          test "$SHA" = "74311e0b29cf9c6efe0495a422ba539e2e286cee5011f94d45aebba5dcc6322c"
+          grep -a -q 'muxun v24.3.16-bms-layout' "$DST"
+          sha256sum "$DST" > "$DST.sha256"
+          {
+            echo 'muxun v24.3.16-bms-layout'
+            echo 'compact ANT BMS screen matching real-device layout; original bottom buttons retained'
+            echo 'source run: https://github.com/muxun7/muxun-build/actions/runs/51253932362'
+            echo "size=$SZ"
+            echo "sha256=$SHA"
+            echo 'flash_address=0x0'
+          } > "$DST.meta.txt"
+          TAG="firmware-v24.3.16-bms-layout-51253932362"
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title "$TAG" \
+            --notes "muxun v24.3.16-bms-layout merged firmware. Flash from 0x0." || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
