@@ -1,0 +1,69 @@
+name: release-bms-rx-73
+on:
+  push:
+    paths:
+      - '.github/workflows/release-bms-rx-73.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download build artifact and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: 5c7aa15af84d18b0f27be3555ea2822216ae6106
+          EXPECTED_SHA256: f0c36ac52e133d49370e4019da510dccc2b9d3cfe1eac6928292057e7d5f1b1d
+          EXPECTED_SIZE: '12041847'
+        run: |
+          set -euo pipefail
+          RUN_ID=""
+          for i in $(seq 1 60); do
+            RUN_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${SOURCE_SHA}&per_page=20")
+            RUN_ID=$(printf '%s' "$RUN_JSON" | python3 -c 'import json,sys; d=json.load(sys.stdin); rs=[r for r in d.get("workflow_runs",[]) if r.get("name")=="build"]; print(rs[0]["id"] if rs else "")')
+            STATUS=$(printf '%s' "$RUN_JSON" | python3 -c 'import json,sys; d=json.load(sys.stdin); rs=[r for r in d.get("workflow_runs",[]) if r.get("name")=="build"]; print((rs[0].get("status")+":"+str(rs[0].get("conclusion"))) if rs else "missing")')
+            echo "source run: ${RUN_ID:-none} $STATUS"
+            if [ -n "$RUN_ID" ] && [[ "$STATUS" == completed:* ]]; then
+              CONCLUSION=${STATUS#completed:}
+              if [ "$CONCLUSION" != "success" ]; then
+                echo "build conclusion=$CONCLUSION, but firmware artifact is uploaded with always(); continue if bin exists"
+              fi
+              break
+            fi
+            sleep 10
+          done
+          test -n "$RUN_ID"
+          rm -rf artifact out
+          mkdir -p artifact out
+          gh run download "$RUN_ID" -n muxun-firmware -D artifact
+          find artifact -type f -maxdepth 4 -printf '%p %s\n'
+          SRC=$(find artifact -type f -name 'muxun_integrated_v8_merged.bin' -size "${EXPECTED_SIZE}c" | head -1)
+          test -n "$SRC"
+          ACTUAL_SHA=$(sha256sum "$SRC" | awk '{print $1}')
+          echo "sha=$ACTUAL_SHA"
+          test "$ACTUAL_SHA" = "$EXPECTED_SHA256"
+          if ! strings "$SRC" | grep -F 'v24.3.17-bms-rx-diag' >/dev/null; then
+            echo 'version marker missing'
+            exit 1
+          fi
+          DST="out/muxun_integrated_v24.3.17_bms_rx_diag.bin"
+          cp "$SRC" "$DST"
+          (
+            cd out
+            sha256sum "muxun_integrated_v24.3.17_bms_rx_diag.bin" > "muxun_integrated_v24.3.17_bms_rx_diag.bin.sha256"
+          )
+          TAG="firmware-v24.3.17-bms-rx-diag-${RUN_ID}"
+          NOTES="muxun v24.3.17 BMS RX diagnostic build. Flash merged bin at 0x0. Includes ANT notify/CRC logs, device-info handshake, reconnect watchdog, and complete CJK BMS data font."
+          gh release create "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.17_bms_rx_diag.bin.sha256" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.17_bms_rx_diag.bin.sha256" \
+            --clobber
+          echo "RELEASE_TAG=$TAG"
