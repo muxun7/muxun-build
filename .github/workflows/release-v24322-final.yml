@@ -1,0 +1,62 @@
+name: release-v24322-final
+on:
+  push:
+    paths:
+      - '.github/workflows/release-v24322-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download v24.3.22 artifact and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: '51317163477'
+        run: |
+          set -euo pipefail
+          rm -rf artifact out
+          mkdir -p artifact out
+          gh run download "$SOURCE_RUN_ID" -n muxun-firmware -D artifact
+          echo 'Artifact files:'
+          find artifact -type f -printf '%p %s bytes\n'
+          SRC=$(find artifact -type f -name '*.bin' -printf '%s %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)
+          if [ -z "${SRC:-}" ]; then
+            echo 'No .bin found in artifact' >&2
+            exit 2
+          fi
+          SIZE=$(stat -c%s "$SRC")
+          SHA=$(sha256sum "$SRC" | awk '{print $1}')
+          echo "selected=$SRC"
+          echo "size=$SIZE"
+          echo "sha256=$SHA"
+          if ! strings "$SRC" | grep -E '24\.3\.22|sub-push-fade' >/dev/null; then
+            echo 'Version marker 24.3.22 not found in binary' >&2
+            strings "$SRC" | grep -E 'muxun|24\.3' | head -40 >&2 || true
+            exit 3
+          fi
+          if ! strings "$SRC" | grep -E 'ANT FFE1 locked' >/dev/null; then
+            echo 'ANT FFE1 marker not found in binary' >&2
+            exit 4
+          fi
+          DST="out/muxun_integrated_v24.3.22_sub_push_fade.bin"
+          cp "$SRC" "$DST"
+          (
+            cd out
+            sha256sum "muxun_integrated_v24.3.22_sub_push_fade.bin" > "muxun_integrated_v24.3.22_sub_push_fade.bin.sha256"
+          )
+          TAG="firmware-v24.3.22-sub-push-fade-${SOURCE_RUN_ID}"
+          NOTES="muxun v24.3.22 integrated merged firmware. Flash merged bin at 0x0. Circular 412px subtitle layout: left safe alignment, bottom-anchored push as text grows, and an 850ms top-down exit 10 seconds after the last actual text update. Includes ANT BMS FFE1 notify/write/CCCD handle lock and low-load avatar. Source Actions run ${SOURCE_RUN_ID}. Size ${SIZE} bytes. SHA256 ${SHA}."
+          gh release create "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.22_sub_push_fade.bin.sha256" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.22_sub_push_fade.bin.sha256" \
+            --clobber
+          echo "RELEASE_TAG=$TAG"
