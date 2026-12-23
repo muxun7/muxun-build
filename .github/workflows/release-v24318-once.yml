@@ -1,0 +1,66 @@
+name: release-v24318-once
+on:
+  push:
+    paths:
+      - '.github/workflows/release-v24318-once.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: download and verify v24.3.18 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: 7b9de1fa475446424c84e033272ccee686151406
+          EXPECT_SHA: 0f75e3911aec75d37b34f533aaa3b2e3bc6ff2bb423682d5f73d42f0a8fdfb5e
+          EXPECT_SIZE: 12041847
+        run: |
+          set -euo pipefail
+          RID=""
+          for i in $(seq 1 12); do
+            RID="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD_SHA&per_page=20" --jq '.workflow_runs[] | select(.name=="build") | .id' | head -1 || true)"
+            if [ -n "$RID" ]; then break; fi
+            sleep 5
+          done
+          test -n "$RID"
+          echo "source run id=$RID"
+          ok=0
+          for i in $(seq 1 30); do
+            rm -rf fw
+            if gh run download "$RID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw; then
+              if find fw -type f -name '*.bin' | grep -q .; then ok=1; break; fi
+            fi
+            sleep 10
+          done
+          test "$ok" = 1
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          DST="muxun_integrated_v24.3.18_wifi_touch_avatar.bin"
+          cp "$SRC" "$DST"
+          SZ="$(stat -c%s "$DST")"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          echo "size=$SZ sha=$SHA"
+          test "$SZ" = "$EXPECT_SIZE"
+          test "$SHA" = "$EXPECT_SHA"
+          strings -a "$DST" | grep -F 'muxun v24.3.18-wifi-touch-avatar' >/dev/null
+          strings -a "$DST" | grep -F 'muxun7' >/dev/null
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=muxun v24.3.18-wifi-touch-avatar
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/$RID
+          head_sha=$HEAD_SHA
+          flash_address=0x0
+          EOF
+          TAG="firmware-v24.3.18-wifi-touch-avatar-${HEAD_SHA:0:7}"
+          NOTES="muxun v24.3.18: factory Wi-Fi muxun7, larger touch hot area and release grace, ANT BMS endpoint/CCCD/write fallback diagnostics, avatar blink/talk/glance/idle motion. Flash merged bin at 0x0. SHA256 $SHA."
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
