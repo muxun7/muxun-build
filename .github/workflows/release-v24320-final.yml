@@ -1,0 +1,58 @@
+name: release-v24320-final
+on:
+  push:
+    paths:
+      - '.github/workflows/release-v24320-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download v24.3.20 artifact and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: '51310103489'
+        run: |
+          set -euo pipefail
+          rm -rf artifact out
+          mkdir -p artifact out
+          gh run download "$SOURCE_RUN_ID" -n muxun-firmware -D artifact
+          echo 'Artifact files:'
+          find artifact -type f -printf '%p %s bytes\n'
+          SRC=$(find artifact -type f -name '*.bin' -printf '%s %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)
+          if [ -z "${SRC:-}" ]; then
+            echo 'No .bin found in artifact' >&2
+            exit 2
+          fi
+          SIZE=$(stat -c%s "$SRC")
+          SHA=$(sha256sum "$SRC" | awk '{print $1}')
+          echo "selected=$SRC"
+          echo "size=$SIZE"
+          echo "sha256=$SHA"
+          if ! strings "$SRC" | grep -E '24\.3\.20|subtitle-ttl' >/dev/null; then
+            echo 'Version marker 24.3.20 not found in binary' >&2
+            strings "$SRC" | grep -E 'muxun|24\.3' | head -30 >&2 || true
+            exit 3
+          fi
+          DST="out/muxun_integrated_v24.3.20_subtitle_ttl.bin"
+          cp "$SRC" "$DST"
+          (
+            cd out
+            sha256sum "muxun_integrated_v24.3.20_subtitle_ttl.bin" > "muxun_integrated_v24.3.20_subtitle_ttl.bin.sha256"
+          )
+          TAG="firmware-v24.3.20-subtitle-ttl-${SOURCE_RUN_ID}"
+          NOTES="muxun v24.3.20 integrated merged firmware. Flash merged bin at 0x0. Fixes subtitle TTL: repeated unchanged text and TTS end callbacks no longer extend the timer; a dedicated LVGL timer hides the single left-aligned circular subtitle 10 seconds after the last actual text change. Includes v24.3.19 low-load avatar and ANT BMS CCCD repair. Source Actions run ${SOURCE_RUN_ID}. Size ${SIZE} bytes. SHA256 ${SHA}."
+          gh release create "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.20_subtitle_ttl.bin.sha256" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.20_subtitle_ttl.bin.sha256" \
+            --clobber
+          echo "RELEASE_TAG=$TAG"
