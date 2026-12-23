@@ -1,0 +1,62 @@
+name: release-v24323-final
+on:
+  push:
+    paths:
+      - '.github/workflows/release-v24323-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download v24.3.23 artifact and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: '51331975575'
+        run: |
+          set -euo pipefail
+          rm -rf artifact out
+          mkdir -p artifact out
+          gh run download "$SOURCE_RUN_ID" -n muxun-firmware -D artifact
+          echo 'Artifact files:'
+          find artifact -type f -printf '%p %s bytes\n'
+          SRC=$(find artifact -type f -name '*.bin' -printf '%s %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)
+          if [ -z "${SRC:-}" ]; then
+            echo 'No .bin found in artifact' >&2
+            exit 2
+          fi
+          SIZE=$(stat -c%s "$SRC")
+          SHA=$(sha256sum "$SRC" | awk '{print $1}')
+          echo "selected=$SRC"
+          echo "size=$SIZE"
+          echo "sha256=$SHA"
+          if ! strings "$SRC" | grep -E '24\.3\.23|bms-sub-wifi' >/dev/null; then
+            echo 'Version marker 24.3.23 not found in binary' >&2
+            strings "$SRC" | grep -E 'muxun|24\.3' | head -60 >&2 || true
+            exit 3
+          fi
+          if ! strings "$SRC" | grep -F 'TAP SCAN TO REFRESH' >/dev/null; then
+            echo 'WiFi refresh marker not found in binary' >&2
+            exit 4
+          fi
+          DST="out/muxun_integrated_v24.3.23_bms_sub_wifi.bin"
+          cp "$SRC" "$DST"
+          (
+            cd out
+            sha256sum "muxun_integrated_v24.3.23_bms_sub_wifi.bin" > "muxun_integrated_v24.3.23_bms_sub_wifi.bin.sha256"
+          )
+          TAG="firmware-v24.3.23-bms-sub-wifi-${SOURCE_RUN_ID}"
+          NOTES="muxun v24.3.23 integrated merged firmware. Flash merged bin at 0x0. Enlarged centered BMS data for 412 round display; line-by-line subtitle push with 10s idle top-down exit; WiFi scan list safe-area layout, auto refresh and empty/failure hints; includes ANT BMS FFE1 handling. Source Actions run ${SOURCE_RUN_ID}. Size ${SIZE} bytes. SHA256 ${SHA}."
+          gh release create "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.23_bms_sub_wifi.bin.sha256" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.23_bms_sub_wifi.bin.sha256" \
+            --clobber
+          echo "RELEASE_TAG=$TAG"
