@@ -1,0 +1,41 @@
+===== ADDRLINES =====
+0x4038260f  _xt_lowint1  @ /opt/esp/idf/components/xtensa/xtensa_vectors.S:1262
+0x42009453  xPortEnterCriticalTimeoutSafe  @ /opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:566
+0x42023c44  std::_Function_handler<void (NetworkEvent, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&), Application::Initialize()::{lambda(NetworkEvent, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}>::_M_invoke(std::_Any_data const&, NetworkEvent&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  @ /__w/muxun-build/muxun-build/xiaozhi/main/application.cc:159
+0x42024e43  std::deque<std::function<void ()>, std::allocator<std::function<void ()> > >::~deque()  @ ??:?
+0x42029dce  std::_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset>, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  @ /opt/esp/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/xtensa-esp-elf/include/c++/15.2.0/bits/stl_tree.h:2869 (discriminator 2)
+0x4202ba2a  _GLOBAL__sub_I__ZN9WifiBoardC2Ev  @ wifi_board.cc:?
+0x42030790  (anonymous namespace)::subRender((anonymous namespace)::SubMsg&)  @ /__w/muxun-build/muxun-build/xiaozhi/components/balance/balance_ui.cc:238
+0x4203083c  _ZN12_GLOBAL__N_1L7makeBtnEP9_lv_obj_tiiiiPKcPFvP11_lv_event_tEPv$constprop$0  @ /__w/muxun-build/muxun-build/xiaozhi/components/balance/balance_ui.cc:533
+0x42030edd  (anonymous namespace)::refresh(_lv_timer_t*)  @ /__w/muxun-build/muxun-build/xiaozhi/components/balance/balance_ui.cc:702
+0x420e9d95  esp_ae_rate_cvt_open  @ ??:?
+0x420eadbd  fa_fir_lpf_cof_use_blackman  @ ??:?
+0x420f2989  jpeg_enc_close_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_process.c:738
+0x420f379d  jpeg_enc_rgba2ycc  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_color.c:85 (discriminator 1)
+0x420f38a4  jpeg_enc_rgb2ycc  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_color.c:62
+0x420f41dd  jpeg_enc_clac_huff_table  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:70
+0x420f4209  jpeg_enc_huff  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:89
+0x420f431a  jpeg_enc_huff  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:136
+0x420f4687  jpeg_enc_huff_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:265
+0x420f46b8  jpeg_enc_huff_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:270
+0x420f476b  jpeg_enc_huff_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:297
+0x420f48f3  jpeg_enc_add_huff_buf  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:352
+0x420f4d46  lv_obj_get_style_bg_main_opa  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/lv_obj_style_gen.h:555
+0x420f4d67  lv_obj_draw  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/lv_obj.c:695
+0x420f4db7  lv_area_copy  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/../misc/../font/../draw/../misc/lv_area.h:109
+0x420f7d3d  lv_obj_align_to  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/lv_obj_pos.c:558 (discriminator 1)
+0x420fdd61  lv_draw_image  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/draw/lv_draw_image.c:160
+0x42103ccc  find_snap_point_x  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/indev/lv_indev_scroll.c:531
+0x42103eb0  has_more_snap_points  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/indev/lv_indev_scroll.c:765
+0x421044dd  init_scroll_limits  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/indev/lv_indev_scroll.c:451 (discriminator 1)
+0x42104be3  lv_obj_get_style_pad_column  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/layouts/flex/../../core/lv_obj_style_gen.h:382
+0x42104ca8  calc_min_size  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/layouts/flex/lv_flex.c:182
+0x42104e88  flex_update  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/layouts/flex/lv_flex.c:244
+0x4210a549  lv_arc_event  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/arc/lv_arc.c:553
+0x4210a637  lv_arc_event  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/arc/lv_arc.c:607
+0x4210a7c9  lv_arc_event  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/arc/lv_arc.c:698
+0x4210b57c  draw_main  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/buttonmatrix/lv_buttonmatrix.c:686
+0x42132c34  gpio_iomux_output  @ /opt/esp/idf/components/esp_driver_gpio/src/gpio.c:879 (discriminator 8)
+0x421d9afd  imgfx_i420_to_bgr888  @ ??:?
+0x421da2b4  imgfx_i420_to_rgb888  @ ??:?
+===== END ADDRLINES =====

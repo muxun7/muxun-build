@@ -1,0 +1,122 @@
+===== DISASM =====
+--- 0x42032cc8 .. 0x42032d20 ---
+
+build/xiaozhi.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .flash.text:
+
+42032cc8 <chrDiscCb(unsigned short, ble_gatt_error const*, ble_gatt_chr const*, void*)+0x11c>:
+42032cc8:	00          	.byte	00
+42032cc9:	04b897        	bgeu	a8, a9, 42032cd1 <chrDiscCb(unsigned short, ble_gatt_error const*, ble_gatt_chr const*, void*)+0x125>
+42032ccc:	a84b      	addi.n	a10, a8, 4
+42032cce:	04aa97        	bge	a10, a9, 42032cd6 <chrDiscCb(unsigned short, ble_gatt_error const*, ble_gatt_chr const*, void*)+0x12a>
+42032cd1:	881b      	addi.n	a8, a8, 1
+42032cd3:	005382        	s16i	a8, a3, 0
+42032cd6:	41d581        	l32r	a8, 4200342c <_stext+0x340c> (4038e4b8 <esp_log_timestamp>)
+42032cd9:	0008e0        	callx8	a8
+42032cdc:	41f381        	l32r	a8, 420034a8 <_stext+0x3488> (3fcac8d0 <s_ffe1Val>)
+42032cdf:	41d1e1        	l32r	a14, 42003424 <_stext+0x3404> (3c210d39 <_esp_libc_clock_array_end+0x10be9>)
+42032ce2:	0018f2        	l16ui	a15, a8, 0
+42032ce5:	41f381        	l32r	a8, 420034b4 <_stext+0x3494> (3fcac8cc <s_ffe1Props>)
+42032ce8:	421ac1        	l32r	a12, 42003550 <_stext+0x3530> (3c2110e2 <_esp_libc_clock_array_end+0x10f92>)
+42032ceb:	000882        	l8ui	a8, a8, 0
+42032cee:	0add      	mov.n	a13, a10
+42032cf0:	1189      	s32i.n	a8, a1, 4
+42032cf2:	001382        	l16ui	a8, a3, 0
+42032cf5:	0ebd      	mov.n	a11, a14
+42032cf7:	0189      	s32i.n	a8, a1, 0
+42032cf9:	3a0c      	movi.n	a10, 3
+42032cfb:	41cd81        	l32r	a8, 42003430 <_stext+0x3410> (4038e3d4 <esp_log>)
+42032cfe:	0008e0        	callx8	a8
+42032d01:	000782        	l8ui	a8, a7, 0
+42032d04:	0ca092        	movi	a9, 12
+42032d07:	108890        	and	a8, a8, a9
+42032d0a:	f8c882        	addi	a8, a8, -8
+42032d0d:	41ec91        	l32r	a9, 420034c0 <_stext+0x34a0> (3fcac8c4 <s_writeWithRsp>)
+42032d10:	40f880        	nsau	a8, a8
+42032d13:	418580        	srli	a8, a8, 5
+42032d16:	004982        	s8i	a8, a9, 0
+42032d19:	41c481        	l32r	a8, 4200342c <_stext+0x340c> (4038e4b8 <esp_log_timestamp>)
+42032d1c:	0008e0        	callx8	a8
+42032d1f:	81          	.byte	0x81
+--- 0x42031dd0 .. 0x42031e80 ---
+
+build/xiaozhi.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .flash.text:
+
+42031dd0 <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)+0x11c>:
+42031dd0:	548103        	lsip	f0, a1, 0x150
+42031dd3:	3d          	.byte	0x3d
+42031dd4:	0008e0        	callx8	a8
+42031dd7:	02a8      	l32i.n	a10, a2, 0
+42031dd9:	0c0c      	movi.n	a12, 0
+42031ddb:	6ea0b2        	movi	a11, 110
+42031dde:	44db81        	l32r	a8, 4200314c <_stext+0x312c> (420fa4bc <lv_obj_set_style_border_opa>)
+42031de1:	0008e0        	callx8	a8
+42031de4:	02a8      	l32i.n	a10, a2, 0
+42031de6:	fe9b65        	call8	4203079c <lv_obj_set_style_pad_all$constprop$0>
+42031de9:	02a8      	l32i.n	a10, a2, 0
+42031deb:	2b0c      	movi.n	a11, 2
+42031ded:	3d3181        	l32r	a8, 420012b4 <_stext+0x1294> (420f521c <lv_obj_remove_flag>)
+42031df0:	0008e0        	callx8	a8
+42031df3:	02a8      	l32i.n	a10, a2, 0
+42031df5:	0b1c      	movi.n	a11, 16
+42031df7:	3d2f81        	l32r	a8, 420012b4 <_stext+0x1294> (420f521c <lv_obj_remove_flag>)
+42031dfa:	0008e0        	callx8	a8
+42031dfd:	02a8      	l32i.n	a10, a2, 0
+42031dff:	fe4465        	call8	42030244 <lv_obj_move_foreground>
+42031e02:	878c      	beqz.n	a7, 42031e0e <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)+0x15a>
+42031e04:	1b0c      	movi.n	a11, 1
+42031e06:	07ad      	mov.n	a10, a7
+42031e08:	3d2a81        	l32r	a8, 420012b0 <_stext+0x1290> (420f57a0 <lv_obj_add_flag>)
+42031e0b:	0008e0        	callx8	a8
+42031e0e:	868c      	beqz.n	a6, 42031e1a <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)+0x166>
+42031e10:	1b0c      	movi.n	a11, 1
+42031e12:	06ad      	mov.n	a10, a6
+42031e14:	3d2781        	l32r	a8, 420012b0 <_stext+0x1290> (420f57a0 <lv_obj_add_flag>)
+42031e17:	0008e0        	callx8	a8
+42031e1a:	0024a2        	l32i	a10, a4, 0
+42031e1d:	03c162        	addi	a6, a1, 3
+42031e20:	3d3a81        	l32r	a8, 42001308 <_stext+0x12e8> (420f515c <lv_obj_create>)
+42031e23:	0008e0        	callx8	a8
+42031e26:	1ea0c2        	movi	a12, 30
+42031e29:	70a0b2        	movi	a11, 112
+42031e2c:	0a4d      	mov.n	a4, a10
+42031e2e:	3d3a81        	l32r	a8, 42001318 <_stext+0x12f8> (420f6b84 <lv_obj_set_size>)
+42031e31:	0008e0        	callx8	a8
+42031e34:	0d7c      	movi.n	a13, -16
+42031e36:	0c0c      	movi.n	a12, 0
+42031e38:	5b0c      	movi.n	a11, 5
+42031e3a:	04ad      	mov.n	a10, a4
+42031e3c:	3d3c81        	l32r	a8, 4200132c <_stext+0x130c> (420f6c08 <lv_obj_align>)
+42031e3f:	0008e0        	callx8	a8
+42031e42:	0c0c      	movi.n	a12, 0
+42031e44:	0b0c      	movi.n	a11, 0
+42031e46:	04ad      	mov.n	a10, a4
+42031e48:	3d3881        	l32r	a8, 42001328 <_stext+0x1308> (420fa470 <lv_obj_set_style_bg_opa>)
+42031e4b:	0008e0        	callx8	a8
+42031e4e:	0c0c      	movi.n	a12, 0
+42031e50:	0b0c      	movi.n	a11, 0
+42031e52:	04ad      	mov.n	a10, a4
+42031e54:	3d3381        	l32r	a8, 42001320 <_stext+0x1300> (420fa4d0 <lv_obj_set_style_border_width>)
+42031e57:	0008e0        	callx8	a8
+42031e5a:	04ad      	mov.n	a10, a4
+42031e5c:	fe93e5        	call8	4203079c <lv_obj_set_style_pad_all$constprop$0>
+42031e5f:	0c0c      	movi.n	a12, 0
+42031e61:	7b0c      	movi.n	a11, 7
+42031e63:	04ad      	mov.n	a10, a4
+42031e65:	454681        	l32r	a8, 42003380 <_stext+0x3360> (420fa424 <lv_obj_set_style_pad_column>)
+42031e68:	0008e0        	callx8	a8
+42031e6b:	0b0c      	movi.n	a11, 0
+42031e6d:	04ad      	mov.n	a10, a4
+42031e6f:	3d3381        	l32r	a8, 4200133c <_stext+0x131c> (421053c0 <lv_obj_set_flex_flow>)
+42031e72:	0008e0        	callx8	a8
+42031e75:	1d0c      	movi.n	a13, 1
+42031e77:	1c0c      	movi.n	a12, 1
+42031e79:	2b0c      	movi.n	a11, 2
+42031e7b:	04ad      	mov.n	a10, a4
+42031e7d:	3d3081        	l32r	a8, 42001340 <_stext+0x1320> (421053dc <lv_obj_set_flex_align>)
+===== END DISASM =====

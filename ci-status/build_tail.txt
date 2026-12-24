@@ -1,0 +1,537 @@
+d_strip_rmt_encoder.c.obj
+[2158/2396] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder_simple.c.obj
+[2159/2396] Building C object esp-idf/espressif__led_strip/CMakeFiles/__idf_espressif__led_strip.dir/src/led_strip_api.c.obj
+[2160/2396] Building C object esp-idf/espressif__led_strip/CMakeFiles/__idf_espressif__led_strip.dir/src/led_strip_rmt_dev.c.obj
+[2161/2396] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_rx.c.obj
+[2162/2396] Building C object esp-idf/espressif__led_strip/CMakeFiles/__idf_espressif__led_strip.dir/src/led_strip_spi_dev.c.obj
+[2163/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftbdf.c.obj
+[2164/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftbbox.c.obj
+[2165/2396] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_tx.c.obj
+[2166/2396] Linking C static library esp-idf/esp_driver_rmt/libesp_driver_rmt.a
+[2167/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftbitmap.c.obj
+[2168/2396] Linking C static library esp-idf/espressif__led_strip/libespressif__led_strip.a
+[2169/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftcid.c.obj
+[2170/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftfstype.c.obj
+[2171/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftgasp.c.obj
+[2172/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftgxval.c.obj
+[2173/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftinit.c.obj
+[2174/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftglyph.c.obj
+[2175/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftotval.c.obj
+[2176/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftpatent.c.obj
+[2177/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftmm.c.obj
+[2178/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftpfr.c.obj
+[2179/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/fttype1.c.obj
+[2180/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftsynth.c.obj
+[2181/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftwinfnt.c.obj
+[2182/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/bzip2/ftbzip2.c.obj
+[2183/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftstroke.c.obj
+[2184/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/cache/ftcache.c.obj
+[2185/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/bdf/bdf.c.obj
+[2186/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/hvf/hvf.c.obj
+[2187/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/lzw/ftlzw.c.obj
+[2188/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/cid/type1cid.c.obj
+[2189/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftbase.c.obj
+[2190/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/cff/cff.c.obj
+[2191/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/autofit/autofit.c.obj
+[2192/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/pcf/pcf.c.obj
+[2193/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/gzip/ftgzip.c.obj
+[2194/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/psnames/psnames.c.obj
+[2195/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/pfr/pfr.c.obj
+[2196/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/raster/raster.c.obj
+[2197/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/pshinter/pshinter.c.obj
+[2198/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/svg/svg.c.obj
+[2199/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/sdf/sdf.c.obj
+[2200/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/smooth/smooth.c.obj
+[2201/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/winfonts/winfnt.c.obj
+[2202/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/type42/type42.c.obj
+[2203/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftsystem.c.obj
+[2204/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/base/ftdebug.c.obj
+[2205/2396] Building C object esp-idf/laride__heatshrink/CMakeFiles/__idf_laride__heatshrink.dir/heatshrink_encoder.c.obj
+[2206/2396] Building C object esp-idf/laride__heatshrink/CMakeFiles/__idf_laride__heatshrink.dir/heatshrink_decoder.c.obj
+[2207/2396] Linking C static library esp-idf/laride__heatshrink/liblaride__heatshrink.a
+[2208/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/base/gfx_color.c.obj
+[2209/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/base/gfx_log.c.obj
+[2210/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/type1/type1.c.obj
+[2211/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/psaux/psaux.c.obj
+[2212/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/display/gfx_disp.c.obj
+[2213/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/display/gfx_refr.c.obj
+[2214/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/draw/gfx_sw_draw.c.obj
+[2215/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/display/gfx_render.c.obj
+[2216/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/object/gfx_obj.c.obj
+[2217/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/object/gfx_widget_class.c.obj
+[2218/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/runtime/gfx_core.c.obj
+[2219/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/runtime/gfx_timer.c.obj
+[2220/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/draw/gfx_blend.c.obj
+[2221/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/core/runtime/gfx_touch.c.obj
+[2222/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/lib/qrcode/qrcode_wrapper.c.obj
+[2223/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/anim/gfx_anim_decoder.c.obj
+[2224/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/lib/eaf/gfx_eaf_dec.c.obj
+[2225/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/sfnt/sfnt.c.obj
+[2226/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/anim/gfx_anim_decoder_eaf.c.obj
+[2227/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/lib/qrcode/qrcodegen.c.obj
+[2228/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/font/gfx_font_ft.c.obj
+[2229/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/anim/gfx_anim.c.obj
+[2230/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/basic/gfx_button.c.obj
+[2231/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/img/gfx_img.c.obj
+[2232/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/basic/gfx_qrcode.c.obj
+[2233/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/img/gfx_img_dec.c.obj
+[2234/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/font/gfx_font_lv.c.obj
+[2235/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/label/gfx_label_obj.c.obj
+[2236/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/motion/gfx_motion.c.obj
+[2237/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/label/gfx_draw_label.c.obj
+[2238/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/label/gfx_label.c.obj
+[2239/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/img/gfx_mesh_img.c.obj
+[2240/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/motion/gfx_motion_player.c.obj
+[2241/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/motion/gfx_motion_style.c.obj
+[2242/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/motion/gfx_motion_primitives.c.obj
+[2243/2396] Building C object esp-idf/espressif2022__esp_emote_gfx/CMakeFiles/__idf_espressif2022__esp_emote_gfx.dir/src/widget/motion/gfx_motion_scene.c.obj
+[2244/2396] Building C object esp-idf/espressif2022__esp_emote_expression/CMakeFiles/__idf_espressif2022__esp_emote_expression.dir/src/default_assets/font_maison_neue_book_26.c.obj
+[2245/2396] Building C object esp-idf/espressif__freetype/freetype/CMakeFiles/freetype.dir/src/truetype/truetype.c.obj
+[2246/2396] Building C object esp-idf/espressif2022__esp_emote_expression/CMakeFiles/__idf_espressif2022__esp_emote_expression.dir/src/default_assets/font_maison_neue_book_12.c.obj
+[2247/2396] Linking CXX static library esp-idf/espressif__freetype/freetype/libfreetype.a
+[2248/2396] Building C object esp-idf/espressif2022__esp_emote_expression/CMakeFiles/__idf_espressif2022__esp_emote_expression.dir/src/default_assets/font_puhui_basic_20_4.c.obj
+[2249/2396] Linking C static library esp-idf/espressif2022__esp_emote_gfx/libespressif2022__esp_emote_gfx.a
+[2250/2396] Building C object esp-idf/espressif2022__esp_emote_expression/CMakeFiles/__idf_espressif2022__esp_emote_expression.dir/src/emote_init.c.obj
+[2251/2396] Building C object esp-idf/espressif2022__image_player/CMakeFiles/__idf_espressif2022__image_player.dir/anim_dec.c.obj
+[2252/2396] Building C object esp-idf/espressif2022__image_player/CMakeFiles/__idf_espressif2022__image_player.dir/anim_player.c.obj
+[2253/2396] Building C object esp-idf/espressif2022__image_player/CMakeFiles/__idf_espressif2022__image_player.dir/anim_vfs.c.obj
+[2254/2396] Linking C static library esp-idf/espressif2022__image_player/libespressif2022__image_player.a
+[2255/2396] Building C object esp-idf/espressif2022__esp_emote_expression/CMakeFiles/__idf_espressif2022__esp_emote_expression.dir/src/emote_op.c.obj
+[2256/2396] Building C object esp-idf/espressif2022__esp_emote_expression/CMakeFiles/__idf_espressif2022__esp_emote_expression.dir/src/emote_load.c.obj
+[2257/2396] Building C object esp-idf/espressif2022__esp_emote_expression/CMakeFiles/__idf_espressif2022__esp_emote_expression.dir/src/emote_setup.c.obj
+[2258/2396] Linking C static library esp-idf/espressif2022__esp_emote_expression/libespressif2022__esp_emote_expression.a
+[2259/2396] Building C object esp-idf/txp666__otto-emoji-gif-component/CMakeFiles/__idf_txp666__otto-emoji-gif-component.dir/src/otto_emoji_gif.c.obj
+[2260/2396] Linking C static library esp-idf/txp666__otto-emoji-gif-component/libtxp666__otto-emoji-gif-component.a
+[2261/2396] Building C object esp-idf/tny-robotics__sh1106-esp-idf/CMakeFiles/__idf_tny-robotics__sh1106-esp-idf.dir/esp_lcd_panel_sh1106.c.obj
+[2262/2396] Building C object esp-idf/waveshare__custom_io_expander_ch32v003/CMakeFiles/__idf_waveshare__custom_io_expander_ch32v003.dir/custom_io_expander_ch32v003.c.obj
+[2263/2396] Linking C static library esp-idf/tny-robotics__sh1106-esp-idf/libtny-robotics__sh1106-esp-idf.a
+[2264/2396] Linking C static library esp-idf/waveshare__custom_io_expander_ch32v003/libwaveshare__custom_io_expander_ch32v003.a
+[2265/2396] Building C object esp-idf/waveshare__esp_lcd_touch_cst9217/CMakeFiles/__idf_waveshare__esp_lcd_touch_cst9217.dir/esp_lcd_touch_cst9217.c.obj
+[2266/2396] Linking C static library esp-idf/waveshare__esp_lcd_touch_cst9217/libwaveshare__esp_lcd_touch_cst9217.a
+[2267/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_io.c.obj
+[2268/2396] Building C object esp-idf/waveshare__esp_lcd_sh8601/CMakeFiles/__idf_waveshare__esp_lcd_sh8601.dir/esp_lcd_sh8601.c.obj
+[2269/2396] Linking C static library esp-idf/waveshare__esp_lcd_sh8601/libwaveshare__esp_lcd_sh8601.a
+[2270/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_io_uart.c.obj
+[2271/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_io_i2c.c.obj
+[2272/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_flasher.c.obj
+[2273/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_io_spi.c.obj
+[2274/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_ops.c.obj
+[2275/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_flasher_we2_uart.c.obj
+[2276/2396] Building C object esp-idf/wvirgil123__sscma_client/CMakeFiles/__idf_wvirgil123__sscma_client.dir/src/sscma_client_flasher_we2_spi.c.obj
+[2277/2396] Linking C static library esp-idf/wvirgil123__sscma_client/libwvirgil123__sscma_client.a
+[2278/2396] Building CXX object esp-idf/m5stack__m5ioe1/CMakeFiles/__idf_m5stack__m5ioe1.dir/src/M5IOE1.cpp.obj
+[2279/2396] Linking C static library esp-idf/m5stack__m5ioe1/libm5stack__m5ioe1.a
+[2280/2396] Building CXX object esp-idf/m5stack__m5pm1/CMakeFiles/__idf_m5stack__m5pm1.dir/src/M5PM1.cpp.obj
+[2281/2396] Linking C static library esp-idf/m5stack__m5pm1/libm5stack__m5pm1.a
+[2282/2396] Generating ../../1.ogg.S
+[2283/2396] Generating ../../4.ogg.S
+[2284/2396] Generating ../../2.ogg.S
+[2285/2396] Generating ../../3.ogg.S
+[2286/2396] Generating ../../0.ogg.S
+[2287/2396] Generating ../../5.ogg.S
+[2288/2396] Generating ../../9.ogg.S
+[2289/2396] Generating ../../8.ogg.S
+[2290/2396] Generating ../../6.ogg.S
+[2291/2396] Generating ../../7.ogg.S
+[2292/2396] Generating ../../err_pin.ogg.S
+[2293/2396] Generating ../../exclamation.ogg.S
+[2294/2396] Generating ../../err_reg.ogg.S
+[2295/2396] Generating ../../upgrade.ogg.S
+[2296/2396] Generating ../../welcome.ogg.S
+[2297/2396] Generating ../../wificonfig.ogg.S
+[2298/2396] Generating ../../activation.ogg.S
+[2299/2396] Generating ../../low_battery.ogg.S
+[2300/2396] Generating ../../popup.ogg.S
+[2301/2396] Generating ../../success.ogg.S
+[2302/2396] Generating ../../vibration.ogg.S
+[2303/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio_debugger.cc.obj
+[2304/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/demuxer/ogg_demuxer.cc.obj
+[2305/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio_codec.cc.obj
+[2306/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/no_audio_codec.cc.obj
+[2307/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/box_audio_codec.cc.obj
+[2308/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/es8311_audio_codec.cc.obj
+[2309/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/notify/notify_player.cc.obj
+[2310/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio_service.cc.obj
+[2311/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/es8374_audio_codec.cc.obj
+[2312/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/es8388_audio_codec.cc.obj
+[2313/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/es8389_audio_codec.cc.obj
+[2314/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/dummy_audio_codec.cc.obj
+[2315/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/text_glyph.cc.obj
+[2316/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/led/single_led.cc.obj
+[2317/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/led/circular_strip.cc.obj
+[2318/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/led/gpio_led.cc.obj
+[2319/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/display.cc.obj
+[2320/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lcd_display.cc.obj
+[2321/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/emoji_collection.cc.obj
+[2322/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/oled_display.cc.obj
+[2323/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/lvgl_font.cc.obj
+[2324/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/lvgl_image.cc.obj
+[2325/2396] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/gif/gifdec.c.obj
+[2326/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/emote_display.cc.obj
+[2327/2396] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/jpg/jpeg_to_image.c.obj
+[2328/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/jpg/image_to_jpeg.cpp.obj
+[2329/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/lvgl_theme.cc.obj
+[2330/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/lvgl_display.cc.obj
+[2331/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/gif/lvgl_gif.cc.obj
+[2332/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/dynamic_glyph_cache.cc.obj
+[2333/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/protocols/text_glyph_payload.cc.obj
+[2334/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/system_info.cc.obj
+[2335/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/protocols/protocol.cc.obj
+[2336/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/protocols/websocket_protocol.cc.obj
+[2337/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/protocols/mqtt_protocol.cc.obj
+[2338/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/settings.cc.obj
+[2339/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/mcp_server.cc.obj
+[2340/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/ota.cc.obj
+[2341/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/portal_settings.cc.obj
+[2342/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/device_state_machine.cc.obj
+[2343/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/mcp_tools.cc.obj
+[2344/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/application.cc.obj
+[2345/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/main.cc.obj
+[2346/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/board.cc.obj
+[2347/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/assets.cc.obj
+[2348/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/wifi_board.cc.obj
+[2349/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/ml307_board.cc.obj
+[2350/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/adc_battery_monitor.cc.obj
+[2351/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/i2c_device.cc.obj
+[2352/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/backlight.cc.obj
+[2353/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/button.cc.obj
+[2354/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/knob.cc.obj
+[2355/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/nt26_board.cc.obj
+[2356/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/axp2101.cc.obj
+[2357/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/system_reset.cc.obj
+[2358/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/dual_network_board.cc.obj
+[2359/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/press_to_talk_mcp_tool.cc.obj
+[2360/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/power_save_timer.cc.obj
+[2361/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/sleep_timer.cc.obj
+[2362/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/sy6970.cc.obj
+[2363/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/wake_words/wake_word_audio_cache.cc.obj
+[2364/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/waveshare/esp32-s3-touch-lcd-1.46/esp32-s3-touch-lcd-1.46.cc.obj
+[2365/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/0.ogg.S.obj
+[2366/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/1.ogg.S.obj
+[2367/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/2.ogg.S.obj
+[2368/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/3.ogg.S.obj
+[2369/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/4.ogg.S.obj
+[2370/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/5.ogg.S.obj
+[2371/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/6.ogg.S.obj
+[2372/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/7.ogg.S.obj
+[2373/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/8.ogg.S.obj
+[2374/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/9.ogg.S.obj
+[2375/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/activation.ogg.S.obj
+[2376/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/err_pin.ogg.S.obj
+[2377/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/err_reg.ogg.S.obj
+[2378/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/engines/afe_audio_engine.cc.obj
+[2379/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/upgrade.ogg.S.obj
+[2380/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/welcome.ogg.S.obj
+[2381/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/wificonfig.ogg.S.obj
+[2382/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/exclamation.ogg.S.obj
+[2383/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/low_battery.ogg.S.obj
+[2384/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/popup.ogg.S.obj
+[2385/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/success.ogg.S.obj
+[2386/2396] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/vibration.ogg.S.obj
+[2387/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/wake_words/custom_wake_word.cc.obj
+/__w/muxun-build/muxun-build/xiaozhi/main/audio/wake_words/custom_wake_word.cc: In member function 'void CustomWakeWord::FeedSamples(const int16_t*, size_t, bool)':
+/__w/muxun-build/muxun-build/xiaozhi/main/audio/wake_words/custom_wake_word.cc:247:63: warning: the address of 'esp_mn_results_t::command_id' will never be NULL [-Waddress]
+  247 |             if (mn_result != nullptr && mn_result->command_id != nullptr) {
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /__w/muxun-build/muxun-build/xiaozhi/main/audio/wake_words/custom_wake_word.h:7,
+                 from /__w/muxun-build/muxun-build/xiaozhi/main/audio/wake_words/custom_wake_word.cc:1:
+/__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/include/esp32s3/esp_mn_iface.h:47:9: note: 'esp_mn_results_t::command_id' declared here
+   47 |     int command_id[ESP_MN_RESULT_MAX_NUM];     // The list of command id.
+      |         ^~~~~~~~~~
+/__w/muxun-build/muxun-build/xiaozhi/main/audio/wake_words/custom_wake_word.cc:251:43: warning: the address of 'esp_mn_results_t::string' will never be NULL [-Waddress]
+  251 |                         mn_result->string != nullptr ? mn_result->string : "";
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/include/esp32s3/esp_mn_iface.h:50:10: note: 'esp_mn_results_t::string' declared here
+   50 |     char string[256];                          // recognized string with commands graph
+      |          ^~~~~~
+/__w/muxun-build/muxun-build/xiaozhi/main/audio/wake_words/custom_wake_word.cc:253:41: warning: the address of 'esp_mn_results_t::prob' will never be NULL [-Waddress]
+  253 |                         mn_result->prob != nullptr ? mn_result->prob[i] : 0.0f;
+      |                         ~~~~~~~~~~~~~~~~^~~~~~~~~~
+/__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/include/esp32s3/esp_mn_iface.h:49:11: note: 'esp_mn_results_t::prob' declared here
+   49 |     float prob[ESP_MN_RESULT_MAX_NUM];         // The list of probability.
+      |           ^~~~
+[2388/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/rndis_board.cc.obj
+[2389/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/esp32_camera.cc.obj
+[2390/2396] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/esp_video.cc.obj
+[2391/2396] Linking C static library esp-idf/main/libmain.a
+[2392/2396] Generating esp-idf/esp_system/ld/sections.ld
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:58: SR_WN_WN9S_HILEXIN: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:62: SR_WN_WN9S_HIESP: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:66: SR_WN_WN9S_NIHAOXIAOZHI: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:70: SR_WN_WN9S_HIJASON: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:79: SR_WN_WN9_HILEXIN: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:83: SR_WN_WN9_HIESP: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:87: SR_WN_WN9L_JA_KONNICHIHAESP_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:91: SR_WN_WN9L_FR_BONJOURESP_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:95: SR_WN_WN9_NIHAOMIAOBAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:99: SR_WN_WN9_XIAOAITONGXUE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:103: SR_WN_WN9L_XIAOAITONGXUE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:107: SR_WN_WN9_NIHAOXIAOZHI_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:111: SR_WN_WN9L_NIHAOXIAOZHI_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:115: SR_WN_WN9_ALEXA: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:119: SR_WN_WN9_JARVIS_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:123: SR_WN_WN9_COMPUTER_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:127: SR_WN_WN9_HEYWILLOW_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:131: SR_WN_WN9_HIMFIVE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:135: SR_WN_WN9_SOPHIA_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:139: SR_WN_WN9_HEYWANDA_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:143: SR_WN_WN9_HIJOLLY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:147: SR_WN_WN9_HIFAIRY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:151: SR_WN_WN9_HEYPRINTER_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:155: SR_WN_WN9_MYCROFT_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:159: SR_WN_WN9_HIJOY_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:163: SR_WN_WN9_HIJASON_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:167: SR_WN_WN9_ASTROLABE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:171: SR_WN_WN9_HEYILY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:175: SR_WN_WN9_BLUECHIP_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:179: SR_WN_WN9_HIANDY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:183: SR_WN_WN9_HEYIVY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:187: SR_WN_WN9L_HISTACKCHAN_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:191: SR_WN_WN9_HEYKIRA_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:195: SR_WN_WN9L_HEYGIGI_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:199: SR_WN_WN9_XIAOLONGXIAOLONG_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:203: SR_WN_WN9_HIMIAOMIAO_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:207: SR_WN_WN9_MIAOMIAOTONGXUE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:211: SR_WN_WN9_NIHAOXIAOXIN_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:215: SR_WN_WN9_XIAOMEITONGXUE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:219: SR_WN_WN9_HILILI_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:223: SR_WN_WN9_HITELLY_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:227: SR_WN_WN9_XIAOBINXIAOBIN_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:231: SR_WN_WN9_HAIXIAOWU_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:235: SR_WN_WN9_XIAOYAXIAOYA_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:239: SR_WN_WN9_LINAIBAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:243: SR_WN_WN9_XIAOSUROU_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:247: SR_WN_WN9_XIAOYUTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:251: SR_WN_WN9_XIAOMINGTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:255: SR_WN_WN9_XIAOKANGTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:259: SR_WN_WN9_XIAOJIANXIAOJIAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:263: SR_WN_WN9_XIAOTEXIAOTE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:267: SR_WN_WN9_NIHAOXIAOYI_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:271: SR_WN_WN9_NIHAOBAIYING_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:275: SR_WN_WN9_NIHAODONGDONG_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:279: SR_WN_WN9_HIWALLE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:283: SR_WN_WN9_XIAOLUXIAOLU_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:287: SR_WN_WN9_NIHAOXIAOAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:291: SR_WN_WN9_NI3HAO3XIAO3MAI4_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:295: SR_WN_WN9_NI3HAO3XIAO3RUI4_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:299: SR_WN_WN9_HAI1XIAO3OU1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:303: SR_WN_WN9_XIAO3JIA1XIAO3JIA1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:307: SR_WN_WN9_XIAO3FENG1XIAO3FENG1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:311: SR_WN_WN9_HAI1XIAO3XIANG4_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /__w/muxun-build/muxun-build/xiaozhi/managed_components/espressif__esp-sr/Kconfig.projbuild:315: SR_WN_WN9L_NI3HAO3XING1BAO3_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: /opt/esp/idf/components/bootloader/Kconfig.projbuild:383: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /opt/esp/idf/components/bootloader/Kconfig.projbuild:423: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /opt/esp/idf/components/bt/common/Kconfig.in:180: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /opt/esp/idf/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /opt/esp/idf/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /opt/esp/idf/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /opt/esp/idf/components/bt/host/nimble/Kconfig.in:1124: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /opt/esp/idf/components/bt/controller/esp32c3/Kconfig.in:649: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /opt/esp/idf/components/esp_hw_support/./lowpower/port/esp32p4/Kconfig.p4_rev3_mspi_workaround:6: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /opt/esp/idf/components/esp_mm/Kconfig:20: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /opt/esp/idf/components/esp_system/./port/soc/esp32s3/Kconfig.memory:21: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+[2393/2396] Building C object CMakeFiles/xiaozhi.elf.dir/project_elf_src_esp32s3.c.obj
+[2394/2396] Linking CXX executable xiaozhi.elf
+[2395/2396] Generating binary image from built executable
+esptool v5.6.0
+Creating ESP32-S3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S3 image.
+Generated /__w/muxun-build/muxun-build/xiaozhi/build/xiaozhi.bin
+[2396/2396] cd /__w/muxun-build/muxun-build/xiaozhi/build && /opt/esp/python_env/idf6.1_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /__w/muxun-build/muxun-build/xiaozhi/build/partition_table/partition-table.bin /__w/muxun-build/muxun-build/xiaozhi/build/xiaozhi.bin
+xiaozhi.bin binary size 0x32b800 bytes. Smallest app partition is 0x3f0000 bytes. 0xc4800 bytes (19%) free.
+=== 5-merge ===
+[0/2] Re-checking globbed directories...
+[1/4] cd /__w/muxun-build/muxun-build/xiaozhi/build && /opt/esp/python_env/idf6.1_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /__w/muxun-build/muxun-build/xiaozhi/build/partition_table/partition-table.bin /__w/muxun-build/muxun-build/xiaozhi/build/xiaozhi.bin
+xiaozhi.bin binary size 0x32b800 bytes. Smallest app partition is 0x3f0000 bytes. 0xc4800 bytes (19%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /__w/muxun-build/muxun-build/xiaozhi/build/bootloader && /opt/esp/python_env/idf6.1_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /__w/muxun-build/muxun-build/xiaozhi/build/bootloader/bootloader.bin
+Bootloader binary size 0x40a0 bytes. 0x3f60 bytes (50%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+esptool --chip esp32s3 merge-bin -o merged-binary.bin -f raw --flash-mode dio --flash-freq 80m --flash-size 16MB 0x0 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0xd000 ota_data_initial.bin 0x800000 generated_assets.bin 0x20000 xiaozhi.bin
+esptool v5.6.0
+HINT: Consider using --format hex to avoid flashing unused 0xFF padding between input regions.
+SHA digest in image updated.
+Wrote 0xb7be77 bytes to file 'merged-binary.bin', ready to flash to offset 0x0.
+Adding "merge-bin"'s dependency "all" to list of commands with default set of options.
+Executing action: all (aliases: build)
+Running ninja in directory /__w/muxun-build/muxun-build/xiaozhi/build
+Executing "ninja all"...
+Executing action: merge-bin
+Merged binary merged-binary.bin will be created in the build directory...
+Running merge-bin in directory /__w/muxun-build/muxun-build/xiaozhi/build
+Executing "/opt/esp/python_env/idf6.1_py3.12_env/bin/python -m esptool --chip esp32s3 merge-bin -o merged-binary.bin -f raw @flash_args"...
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m 0x0 build/bootloader/bootloader.bin 0x8000 build/partition_table/partition-table.bin 0xd000 build/ota_data_initial.bin 0x20000 build/xiaozhi.bin 0x800000 build/generated_assets.bin
+or from the "/__w/muxun-build/muxun-build/xiaozhi/build" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash "@flash_args"
+===== DISASM =====
+--- 0x42032cc8 .. 0x42032d20 ---
+
+build/xiaozhi.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .flash.text:
+
+42032cc8 <chrDiscCb(unsigned short, ble_gatt_error const*, ble_gatt_chr const*, void*)+0x11c>:
+42032cc8:	00          	.byte	00
+42032cc9:	04b897        	bgeu	a8, a9, 42032cd1 <chrDiscCb(unsigned short, ble_gatt_error const*, ble_gatt_chr const*, void*)+0x125>
+42032ccc:	a84b      	addi.n	a10, a8, 4
+42032cce:	04aa97        	bge	a10, a9, 42032cd6 <chrDiscCb(unsigned short, ble_gatt_error const*, ble_gatt_chr const*, void*)+0x12a>
+42032cd1:	881b      	addi.n	a8, a8, 1
+42032cd3:	005382        	s16i	a8, a3, 0
+42032cd6:	41d581        	l32r	a8, 4200342c <_stext+0x340c> (4038e4b8 <esp_log_timestamp>)
+42032cd9:	0008e0        	callx8	a8
+42032cdc:	41f381        	l32r	a8, 420034a8 <_stext+0x3488> (3fcac8d0 <s_ffe1Val>)
+42032cdf:	41d1e1        	l32r	a14, 42003424 <_stext+0x3404> (3c210d39 <_esp_libc_clock_array_end+0x10be9>)
+42032ce2:	0018f2        	l16ui	a15, a8, 0
+42032ce5:	41f381        	l32r	a8, 420034b4 <_stext+0x3494> (3fcac8cc <s_ffe1Props>)
+42032ce8:	421ac1        	l32r	a12, 42003550 <_stext+0x3530> (3c2110e2 <_esp_libc_clock_array_end+0x10f92>)
+42032ceb:	000882        	l8ui	a8, a8, 0
+42032cee:	0add      	mov.n	a13, a10
+42032cf0:	1189      	s32i.n	a8, a1, 4
+42032cf2:	001382        	l16ui	a8, a3, 0
+42032cf5:	0ebd      	mov.n	a11, a14
+42032cf7:	0189      	s32i.n	a8, a1, 0
+42032cf9:	3a0c      	movi.n	a10, 3
+42032cfb:	41cd81        	l32r	a8, 42003430 <_stext+0x3410> (4038e3d4 <esp_log>)
+42032cfe:	0008e0        	callx8	a8
+42032d01:	000782        	l8ui	a8, a7, 0
+42032d04:	0ca092        	movi	a9, 12
+42032d07:	108890        	and	a8, a8, a9
+42032d0a:	f8c882        	addi	a8, a8, -8
+42032d0d:	41ec91        	l32r	a9, 420034c0 <_stext+0x34a0> (3fcac8c4 <s_writeWithRsp>)
+42032d10:	40f880        	nsau	a8, a8
+42032d13:	418580        	srli	a8, a8, 5
+42032d16:	004982        	s8i	a8, a9, 0
+42032d19:	41c481        	l32r	a8, 4200342c <_stext+0x340c> (4038e4b8 <esp_log_timestamp>)
+42032d1c:	0008e0        	callx8	a8
+42032d1f:	81          	.byte	0x81
+--- 0x42031dd0 .. 0x42031e80 ---
+
+build/xiaozhi.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .flash.text:
+
+42031dd0 <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)+0x11c>:
+42031dd0:	548103        	lsip	f0, a1, 0x150
+42031dd3:	3d          	.byte	0x3d
+42031dd4:	0008e0        	callx8	a8
+42031dd7:	02a8      	l32i.n	a10, a2, 0
+42031dd9:	0c0c      	movi.n	a12, 0
+42031ddb:	6ea0b2        	movi	a11, 110
+42031dde:	44db81        	l32r	a8, 4200314c <_stext+0x312c> (420fa4bc <lv_obj_set_style_border_opa>)
+42031de1:	0008e0        	callx8	a8
+42031de4:	02a8      	l32i.n	a10, a2, 0
+42031de6:	fe9b65        	call8	4203079c <lv_obj_set_style_pad_all$constprop$0>
+42031de9:	02a8      	l32i.n	a10, a2, 0
+42031deb:	2b0c      	movi.n	a11, 2
+42031ded:	3d3181        	l32r	a8, 420012b4 <_stext+0x1294> (420f521c <lv_obj_remove_flag>)
+42031df0:	0008e0        	callx8	a8
+42031df3:	02a8      	l32i.n	a10, a2, 0
+42031df5:	0b1c      	movi.n	a11, 16
+42031df7:	3d2f81        	l32r	a8, 420012b4 <_stext+0x1294> (420f521c <lv_obj_remove_flag>)
+42031dfa:	0008e0        	callx8	a8
+42031dfd:	02a8      	l32i.n	a10, a2, 0
+42031dff:	fe4465        	call8	42030244 <lv_obj_move_foreground>
+42031e02:	878c      	beqz.n	a7, 42031e0e <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)+0x15a>
+42031e04:	1b0c      	movi.n	a11, 1
+42031e06:	07ad      	mov.n	a10, a7
+42031e08:	3d2a81        	l32r	a8, 420012b0 <_stext+0x1290> (420f57a0 <lv_obj_add_flag>)
+42031e0b:	0008e0        	callx8	a8
+42031e0e:	868c      	beqz.n	a6, 42031e1a <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)+0x166>
+42031e10:	1b0c      	movi.n	a11, 1
+42031e12:	06ad      	mov.n	a10, a6
+42031e14:	3d2781        	l32r	a8, 420012b0 <_stext+0x1290> (420f57a0 <lv_obj_add_flag>)
+42031e17:	0008e0        	callx8	a8
+42031e1a:	0024a2        	l32i	a10, a4, 0
+42031e1d:	03c162        	addi	a6, a1, 3
+42031e20:	3d3a81        	l32r	a8, 42001308 <_stext+0x12e8> (420f515c <lv_obj_create>)
+42031e23:	0008e0        	callx8	a8
+42031e26:	1ea0c2        	movi	a12, 30
+42031e29:	70a0b2        	movi	a11, 112
+42031e2c:	0a4d      	mov.n	a4, a10
+42031e2e:	3d3a81        	l32r	a8, 42001318 <_stext+0x12f8> (420f6b84 <lv_obj_set_size>)
+42031e31:	0008e0        	callx8	a8
+42031e34:	0d7c      	movi.n	a13, -16
+42031e36:	0c0c      	movi.n	a12, 0
+42031e38:	5b0c      	movi.n	a11, 5
+42031e3a:	04ad      	mov.n	a10, a4
+42031e3c:	3d3c81        	l32r	a8, 4200132c <_stext+0x130c> (420f6c08 <lv_obj_align>)
+42031e3f:	0008e0        	callx8	a8
+42031e42:	0c0c      	movi.n	a12, 0
+42031e44:	0b0c      	movi.n	a11, 0
+42031e46:	04ad      	mov.n	a10, a4
+42031e48:	3d3881        	l32r	a8, 42001328 <_stext+0x1308> (420fa470 <lv_obj_set_style_bg_opa>)
+42031e4b:	0008e0        	callx8	a8
+42031e4e:	0c0c      	movi.n	a12, 0
+42031e50:	0b0c      	movi.n	a11, 0
+42031e52:	04ad      	mov.n	a10, a4
+42031e54:	3d3381        	l32r	a8, 42001320 <_stext+0x1300> (420fa4d0 <lv_obj_set_style_border_width>)
+42031e57:	0008e0        	callx8	a8
+42031e5a:	04ad      	mov.n	a10, a4
+42031e5c:	fe93e5        	call8	4203079c <lv_obj_set_style_pad_all$constprop$0>
+42031e5f:	0c0c      	movi.n	a12, 0
+42031e61:	7b0c      	movi.n	a11, 7
+42031e63:	04ad      	mov.n	a10, a4
+42031e65:	454681        	l32r	a8, 42003380 <_stext+0x3360> (420fa424 <lv_obj_set_style_pad_column>)
+42031e68:	0008e0        	callx8	a8
+42031e6b:	0b0c      	movi.n	a11, 0
+42031e6d:	04ad      	mov.n	a10, a4
+42031e6f:	3d3381        	l32r	a8, 4200133c <_stext+0x131c> (421053c0 <lv_obj_set_flex_flow>)
+42031e72:	0008e0        	callx8	a8
+42031e75:	1d0c      	movi.n	a13, 1
+42031e77:	1c0c      	movi.n	a12, 1
+42031e79:	2b0c      	movi.n	a11, 2
+42031e7b:	04ad      	mov.n	a10, a4
+42031e7d:	3d3081        	l32r	a8, 42001340 <_stext+0x1320> (421053dc <lv_obj_set_flex_align>)
+===== END DISASM =====
+===== ADDRLINES =====
+0x4038260f  _xt_lowint1  @ /opt/esp/idf/components/xtensa/xtensa_vectors.S:1262
+0x42009453  xPortEnterCriticalTimeoutSafe  @ /opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:566
+0x42023c44  std::_Function_handler<void (NetworkEvent, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&), Application::Initialize()::{lambda(NetworkEvent, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}>::_M_invoke(std::_Any_data const&, NetworkEvent&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  @ /__w/muxun-build/muxun-build/xiaozhi/main/application.cc:159
+0x42024e43  std::deque<std::function<void ()>, std::allocator<std::function<void ()> > >::~deque()  @ ??:?
+0x42029dce  std::_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset>, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Asset> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  @ /opt/esp/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/xtensa-esp-elf/include/c++/15.2.0/bits/stl_tree.h:2869 (discriminator 2)
+0x4202ba2a  _GLOBAL__sub_I__ZN9WifiBoardC2Ev  @ wifi_board.cc:?
+0x42030790  (anonymous namespace)::subRender((anonymous namespace)::SubMsg&)  @ /__w/muxun-build/muxun-build/xiaozhi/components/balance/balance_ui.cc:238
+0x4203083c  _ZN12_GLOBAL__N_1L7makeBtnEP9_lv_obj_tiiiiPKcPFvP11_lv_event_tEPv$constprop$0  @ /__w/muxun-build/muxun-build/xiaozhi/components/balance/balance_ui.cc:533
+0x42030edd  (anonymous namespace)::refresh(_lv_timer_t*)  @ /__w/muxun-build/muxun-build/xiaozhi/components/balance/balance_ui.cc:702
+0x420e9d95  esp_ae_rate_cvt_open  @ ??:?
+0x420eadbd  fa_fir_lpf_cof_use_blackman  @ ??:?
+0x420f2989  jpeg_enc_close_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_process.c:738
+0x420f379d  jpeg_enc_rgba2ycc  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_color.c:85 (discriminator 1)
+0x420f38a4  jpeg_enc_rgb2ycc  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_color.c:62
+0x420f41dd  jpeg_enc_clac_huff_table  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:70
+0x420f4209  jpeg_enc_huff  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:89
+0x420f431a  jpeg_enc_huff  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:136
+0x420f4687  jpeg_enc_huff_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:265
+0x420f46b8  jpeg_enc_huff_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:270
+0x420f476b  jpeg_enc_huff_yuv420  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:297
+0x420f48f3  jpeg_enc_add_huff_buf  @ /builds/adf/esp-adf-libs-source/esp_new_jpeg/src/jpeg_enc_huff.c:352
+0x420f4d46  lv_obj_get_style_bg_main_opa  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/lv_obj_style_gen.h:555
+0x420f4d67  lv_obj_draw  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/lv_obj.c:695
+0x420f4db7  lv_area_copy  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/../misc/../font/../draw/../misc/lv_area.h:109
+0x420f7d3d  lv_obj_align_to  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/core/lv_obj_pos.c:558 (discriminator 1)
+0x420fdd61  lv_draw_image  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/draw/lv_draw_image.c:160
+0x42103ccc  find_snap_point_x  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/indev/lv_indev_scroll.c:531
+0x42103eb0  has_more_snap_points  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/indev/lv_indev_scroll.c:765
+0x421044dd  init_scroll_limits  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/indev/lv_indev_scroll.c:451 (discriminator 1)
+0x42104be3  lv_obj_get_style_pad_column  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/layouts/flex/../../core/lv_obj_style_gen.h:382
+0x42104ca8  calc_min_size  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/layouts/flex/lv_flex.c:182
+0x42104e88  flex_update  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/layouts/flex/lv_flex.c:244
+0x4210a549  lv_arc_event  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/arc/lv_arc.c:553
+0x4210a637  lv_arc_event  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/arc/lv_arc.c:607
+0x4210a7c9  lv_arc_event  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/arc/lv_arc.c:698
+0x4210b57c  draw_main  @ /__w/muxun-build/muxun-build/xiaozhi/managed_components/lvgl__lvgl/src/widgets/buttonmatrix/lv_buttonmatrix.c:686
+0x42132c34  gpio_iomux_output  @ /opt/esp/idf/components/esp_driver_gpio/src/gpio.c:879 (discriminator 8)
+0x421d9afd  imgfx_i420_to_bgr888  @ ??:?
+0x421da2b4  imgfx_i420_to_rgb888  @ ??:?
+===== END ADDRLINES =====
+BUILD_OK def34f5573b2e41bf917526f979cd9b55bb6dcf96b84029033c18615d8a652d3 12041847
