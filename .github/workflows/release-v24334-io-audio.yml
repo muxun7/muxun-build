@@ -1,0 +1,62 @@
+name: release-v24334-io-audio
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release-v24334-io-audio.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and publish v24.3.34 firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: '8333aa4a994b711ab6f6fdb3f67bd59beccdda52'
+          EXPECTED_SHA256: 'def34f5573b2e41bf917526f979cd9b55bb6dcf96b84029033c18615d8a652d3'
+          EXPECTED_SIZE: '12041847'
+        run: |
+          set -euo pipefail
+          RUN_ID="$(gh run list -R "$GITHUB_REPOSITORY" --workflow build --commit "$TARGET_SHA" --limit 10 --json databaseId,status,conclusion --jq '[.[] | select(.status=="completed" and .conclusion=="success")][0].databaseId // empty')"
+          if [ -z "$RUN_ID" ]; then
+            echo "No successful build run found for $TARGET_SHA" >&2
+            gh run list -R "$GITHUB_REPOSITORY" --workflow build --commit "$TARGET_SHA" --limit 10
+            exit 2
+          fi
+          echo "Using build run $RUN_ID"
+          rm -rf artifact out
+          mkdir -p artifact out
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D artifact
+          find artifact -type f -printf '%p %s bytes\n'
+          SRC="$(find artifact -type f -name '*.bin' -printf '%s %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
+          test -n "$SRC"
+          SIZE="$(stat -c%s "$SRC")"
+          SHA="$(sha256sum "$SRC" | awk '{print $1}')"
+          echo "size=$SIZE sha256=$SHA"
+          test "$SIZE" = "$EXPECTED_SIZE"
+          test "$SHA" = "$EXPECTED_SHA256"
+          if ! strings "$SRC" | grep -q 'v24.3.34-io-audio'; then
+            echo 'version string missing' >&2
+            exit 3
+          fi
+          DST="out/muxun_integrated_v24.3.34_io_audio.bin"
+          cp "$SRC" "$DST"
+          (
+            cd out
+            sha256sum "muxun_integrated_v24.3.34_io_audio.bin" > "muxun_integrated_v24.3.34_io_audio.bin.sha256"
+          )
+          TAG="firmware-v24.3.34-io-audio-${RUN_ID}"
+          NOTES="muxun v24.3.34-io-audio merged firmware. Flash at 0x0. Adds persistent audio/balance IO mode and BLE set_audio_mode command; external ICS43434+MAX98357A uses MIC 13/12/44 and SPK 43/3/1, balance sensors use GP1/GP3. Source run ${RUN_ID}. Size ${SIZE}. SHA256 ${SHA}."
+          gh release create "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.34_io_audio.bin.sha256" \
+            --title "$TAG" --notes "$NOTES" || \
+          gh release upload "$TAG" \
+            "$DST" \
+            "out/muxun_integrated_v24.3.34_io_audio.bin.sha256" \
+            --clobber
+          echo "RELEASE_TAG=$TAG"
