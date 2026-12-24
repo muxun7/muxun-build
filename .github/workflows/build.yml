@@ -1,4 +1,5 @@
 name: build
+# v24.3.29 wifi scan stack fix trigger
 on:
   push:
     paths:
