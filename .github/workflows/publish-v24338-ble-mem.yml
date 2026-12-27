@@ -1,0 +1,126 @@
+name: publish-v24338-ble-mem
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v24338-ble-mem.yml'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download ci firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: '52032562171'
+        run: |
+          set -euo pipefail
+          rm -rf fw
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify size and sha256
+        id: verify
+        run: |
+          set -euo pipefail
+          EXPECT_SIZE=12041847
+          EXPECT_SHA=da8e7bf37d89d849efe996167cae8e67e59db7a47cdcbd601f7737d053a67a1c
+          if [ -f fw/out/muxun_integrated_v8_merged.bin ]; then
+            SRC=fw/out/muxun_integrated_v8_merged.bin
+          else
+            SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          fi
+          test -n "$SRC"
+          SZ="$(stat -c%s "$SRC")"
+          ACT_SHA="$(sha256sum "$SRC" | awk '{print $1}')"
+          echo "src=$SRC size=$SZ sha256=$ACT_SHA"
+          test "$SZ" = "$EXPECT_SIZE"
+          test "$ACT_SHA" = "$EXPECT_SHA"
+          DST=muxun_integrated_v24.3.38_ble_mem.bin
+          cp "$SRC" "$DST"
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=v24.3.38-ble-mem
+          size=$SZ
+          sha256=$ACT_SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/52032562171
+          source_commit=2819489f9b829311d89a6cf1af91e336cee7700c
+          flash_address=0x0
+          note=CI compile/link/merge passed; BLE memory fix still requires real-device verification.
+          EOF
+          echo "dst=$DST" >> "$GITHUB_OUTPUT"
+      - name: create github release
+        id: release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DST="${{ steps.verify.outputs.dst }}"
+          TAG='v24.3.38-ble-mem'
+          cat > release-notes.md <<'EOF'
+          ## muxun v24.3.38-ble-mem
+
+          - Source CI run: https://github.com/muxun7/muxun-build/actions/runs/52032562171
+          - Commit: `2819489f9b829311d89a6cf1af91e336cee7700c`
+          - Flash merged binary at `0x0`.
+          - SHA256 and metadata are attached.
+
+          CI compile/link/merge passed. The BLE heap/connection-memory changes still require real-device verification for boot, `S3-BALANCE` advertising, mini-program connection, and Ant BMS central connection.
+          EOF
+          {
+            gh release create "$TAG" \
+              "$DST" "$DST.sha256" "$DST.meta.txt" \
+              --title 'muxun v24.3.38-ble-mem' \
+              --notes-file release-notes.md || \
+            gh release upload "$TAG" \
+              "$DST" "$DST.sha256" "$DST.meta.txt" \
+              --clobber
+          } 2>&1 | tee release.log
+          exit "${PIPESTATUS[0]}"
+      - name: write publish status to ci-status branch
+        if: always()
+        env:
+          RELEASE_OUTCOME: ${{ steps.release.outcome }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -x
+          git config user.name muxun-ci
+          git config user.email ci@users.noreply.github.com
+          git fetch origin ci-status || true
+          rm -rf status-wt
+          if git rev-parse --verify origin/ci-status >/dev/null 2>&1; then
+            git worktree add status-wt origin/ci-status
+            cd status-wt
+            git checkout -B ci-status
+          else
+            git worktree add --detach status-wt
+            cd status-wt
+            git checkout --orphan ci-status
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp ../release.log publish-v24338-release.log 2>/dev/null || echo 'release step did not produce a log' > publish-v24338-release.log
+          cp ../muxun_integrated_v24.3.38_ble_mem.bin.sha256 publish-v24338.sha256 2>/dev/null || true
+          cp ../muxun_integrated_v24.3.38_ble_mem.bin.meta.txt publish-v24338.meta.txt 2>/dev/null || true
+          cat > publish-v24338-result.json <<EOF
+          {
+            "release_outcome": "$RELEASE_OUTCOME",
+            "job_status": "$JOB_STATUS",
+            "source_run": "52032562171",
+            "expected_sha256": "da8e7bf37d89d849efe996167cae8e67e59db7a47cdcbd601f7737d053a67a1c"
+          }
+          EOF
+          git add -A
+          git commit -m 'publish status v24.3.38' || echo 'nothing to commit'
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:refs/heads/ci-status --force; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: fail if release creation failed
+        if: steps.release.outcome == 'failure'
+        run: exit 1

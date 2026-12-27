@@ -1,58 +1,11 @@
-name: release-v23-auto
+name: release-v22-auto
+# Legacy automatic release workflow disabled on 2026-12-27; previous logic remains in Git history.
 on:
-  workflow_run:
-    workflows: ["build"]
-    types: [completed]
+  workflow_dispatch: {}
 permissions:
-  contents: write
-  actions: read
+  contents: read
 jobs:
-  release:
-    if: >-
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_branch == 'main'
+  legacy-release-disabled:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: download successful build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: muxun-firmware
-          path: fw-artifact
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: verify and stage firmware
-        id: fw
-        run: |
-          set -euo pipefail
-          find fw-artifact -type f -printf '%p %s bytes\n'
-          mapfile -t BINS < <(find fw-artifact -type f -name '*.bin' -size +8M)
-          [ "${#BINS[@]}" -ge 1 ] || { echo 'no merged firmware bin'; exit 1; }
-          SRC=$(ls -S "${BINS[@]}" | head -1)
-          SIZE=$(stat -c%s "$SRC")
-          SHA=$(sha256sum "$SRC" | cut -d' ' -f1)
-          if grep -aq 'MUXUN_LCD_TEST' "$SRC"; then
-            echo 'REFUSE diagnostic marker'
-            exit 1
-          fi
-          mkdir -p pub
-          cp "$SRC" pub/muxun_integrated_v23_character_dial.bin
-          printf '%s  muxun_integrated_v23_character_dial.bin\n' "$SHA" > pub/SHA256SUMS
-          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
-          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
-      - name: publish GitHub release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SHA: ${{ steps.fw.outputs.sha }}
-          SIZE: ${{ steps.fw.outputs.size }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-        run: |
-          set -euo pipefail
-          TAG="v23-dial-${SHA:0:8}"
-          BIN=pub/muxun_integrated_v23_character_dial.bin
-          NOTES="木寻 v23：在 v22 触摸配网基础上增加按需加载的角色居中表盘，并延迟创建 WiFi 键盘界面。merged bin 烧录偏移 0x0。大小 ${SIZE}，SHA256 ${SHA}。Actions run ${RUN_ID}"
-          gh release create "$TAG" "$BIN" pub/SHA256SUMS \
-            --title "muxun v23 character dial" --notes "$NOTES" \
-            || gh release upload "$TAG" "$BIN" pub/SHA256SUMS --clobber
-          echo "RELEASE_URL=https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
+      - run: echo 'Legacy release-v22-auto workflow is disabled.'
