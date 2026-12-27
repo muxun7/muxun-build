@@ -1,0 +1,75 @@
+name: publish-v24339-wifi-label
+on:
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_sha == '70e89f82d7960214ad2b388f67368298a1d8836e'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          rm -rf fw
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify version and rename
+        id: verify
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          SZ="$(stat -c%s "$SRC")"
+          test "$SZ" -gt 10000000
+          strings -a "$SRC" | grep -Fq 'muxun v24.3.39-wifi-label'
+          DST=muxun_integrated_v24.3.39_wifi_label.bin
+          cp "$SRC" "$DST"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=v24.3.39-wifi-label
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/${{ github.event.workflow_run.id }}
+          source_commit=70e89f82d7960214ad2b388f67368298a1d8836e
+          flash_address=0x0
+          fix=WiFi password keyboard stored buttons but called label API; use child label.
+          EOF
+          echo "dst=$DST" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DST="${{ steps.verify.outputs.dst }}"
+          TAG='v24.3.39-wifi-label'
+          cat > release-notes.md <<'EOF'
+          ## muxun v24.3.39-wifi-label
+
+          修复进入 WiFi 配网页/密码键盘时的 LVGL 类型混淆崩溃：字母键数组保存的是 button，却直接按 label 调用 `lv_label_set_text()`；现在写入按钮的第 0 个 label 子对象。
+
+          - Flash merged binary at `0x0`.
+          - Includes v24.3.38 BLE memory/startup changes.
+          - CI compile/link/merge and version-string checks passed.
+          - Real-device regression pending: enter WiFi page, open password keyboard, rotate case, connect, BLE advertising/connection and Ant BMS central.
+          EOF
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title 'muxun v24.3.39-wifi-label' \
+            --notes-file release-notes.md || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
