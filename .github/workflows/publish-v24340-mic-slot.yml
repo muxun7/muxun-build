@@ -1,0 +1,77 @@
+name: publish-v24340-mic-slot
+on:
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      contains(fromJSON('["5ef94b874b8bf32ec70a93f3643ebddb365d841e","3307c29f186fa25dfd60319eec218b71ba9d27d8"]'), github.event.workflow_run.head_sha)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          rm -rf fw
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify version and rename
+        id: verify
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          SZ="$(stat -c%s "$SRC")"
+          test "$SZ" -gt 10000000
+          strings -a "$SRC" | grep -Fq 'muxun v24.3.40-mic-slot'
+          DST=muxun_integrated_v24.3.40_mic_slot.bin
+          cp "$SRC" "$DST"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=v24.3.40-mic-slot
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/${{ github.event.workflow_run.id }}
+          source_commit=${{ github.event.workflow_run.head_sha }}
+          flash_address=0x0
+          fix=Capture both I2S mic L/R slots, auto-select active channel, and print raw L/R energy. Includes v24.3.39 WiFi keyboard crash fix.
+          EOF
+          echo "dst=$DST" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DST="${{ steps.verify.outputs.dst }}"
+          TAG='v24.3.40-mic-slot'
+          cat > release-notes.md <<'EOF'
+          ## muxun v24.3.40-mic-slot
+
+          针对真机日志中唤醒检测持续运行但 `rms=1`（麦克风输入近似静音）的问题：
+
+          - I2S 麦克风改为同时接收左/右时隙；
+          - 自动选择有音频能量的声道，避免模块实际声道与固定 `RIGHT` 配置不一致；
+          - 串口周期打印 `Mic L/R level msq=.../... selected=L/R`，用于区分声道错配和接线/供电问题；
+          - 包含 v24.3.39 WiFi 密码键盘崩溃修复和 v24.3.38 BLE 内存调整。
+
+          合并 bin 从 `0x0` 烧录。若说话时两个 msq 仍长期为 0~10，请优先检查麦克风 SD/WS/SCK、3V3、GND 和模块接触。
+          EOF
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title 'muxun v24.3.40-mic-slot' \
+            --notes-file release-notes.md || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
