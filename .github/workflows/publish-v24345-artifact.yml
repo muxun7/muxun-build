@@ -1,0 +1,70 @@
+name: publish-v24345-artifact
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v24345-artifact.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf fw
+          gh run download 52067059504 -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify and rename
+        id: verify
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          SZ="$(stat -c%s "$SRC")"
+          test "$SZ" -gt 10000000
+          strings -a "$SRC" | grep -Fq 'muxun v24.3.45-bms-sun-font'
+          DST=muxun_integrated_v24.3.45_bms_sun_font.bin
+          cp "$SRC" "$DST"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=v24.3.45-bms-sun-font
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/52067059504
+          source_commit=8f01ee32857955874bff56404198099d9f84f83b
+          flash_address=0x0
+          EOF
+          echo "dst=$DST" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DST="${{ steps.verify.outputs.dst }}"
+          TAG='v24.3.45-bms-sun-font'
+          cat > release-notes.md <<'EOF'
+          ## muxun v24.3.45-bms-sun-font
+
+          - 蚂蚁保护板页核心数据字号放大，行距和缩放中心重新调整；
+          - 保护板页改为高对比白/黄色文字，按钮增加浅色描边；
+          - 屏幕默认亮度提高到 100%，已手动保存过的亮度仍以保存值为准；
+          - 继承 v24.3.44 的主人“阿木”、性格模式、电池/WiFi 图标、关闭外圈灯和唤醒稳定性改动。
+
+          合并 bin 从 `0x0` 烧录。
+          EOF
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title 'muxun v24.3.45-bms-sun-font' \
+            --notes-file release-notes.md || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
