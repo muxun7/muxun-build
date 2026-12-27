@@ -1,0 +1,71 @@
+name: publish-v24344-artifact
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v24344-artifact.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf fw
+          gh run download 52052574250 -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify and rename
+        id: verify
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          SZ="$(stat -c%s "$SRC")"
+          test "$SZ" -gt 10000000
+          strings -a "$SRC" | grep -Fq 'muxun v24.3.44-always-persona-hud'
+          DST=muxun_integrated_v24.3.44_always_persona_hud.bin
+          cp "$SRC" "$DST"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=v24.3.44-always-persona-hud
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/52052574250
+          source_commit=b2533d287cfdc70bbdd949784d0d18ee3449e14c
+          flash_address=0x0
+          EOF
+          echo "dst=$DST" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DST="${{ steps.verify.outputs.dst }}"
+          TAG='v24.3.44-always-persona-hud'
+          cat > release-notes.md <<'EOF'
+          ## muxun v24.3.44-always-persona-hud
+
+          - 圆屏顶部新增本机电池百分比和 WiFi 信号图标；
+          - 关闭屏幕外圈青绿色氛围描边；
+          - WiFi 保持性能模式，降低待机后网络唤醒延迟；
+          - 新增五种可记忆的对话性格模式；
+          - 固定称呼主人“阿木”，字幕透明且隐藏工具调用代码。
+
+          合并 bin 从 `0x0` 烧录。
+          EOF
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title 'muxun v24.3.44-always-persona-hud' \
+            --notes-file release-notes.md || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
