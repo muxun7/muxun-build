@@ -1,0 +1,76 @@
+name: publish-v24344-always-persona-hud
+on:
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_sha == 'a5aaa42c1ed5b5b3353e9417d34a7fd99d55da78'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          rm -rf fw
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw
+          find fw -maxdepth 3 -type f -printf '%p %s bytes\n'
+      - name: verify version and rename
+        id: verify
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name '*.bin' | sort | head -1)"
+          test -n "$SRC"
+          SZ="$(stat -c%s "$SRC")"
+          test "$SZ" -gt 10000000
+          strings -a "$SRC" | grep -Fq 'muxun v24.3.44-always-persona-hud'
+          DST=muxun_integrated_v24.3.44_always_persona_hud.bin
+          cp "$SRC" "$DST"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=v24.3.44-always-persona-hud
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/${{ github.event.workflow_run.id }}
+          source_commit=${{ github.event.workflow_run.head_sha }}
+          flash_address=0x0
+          fix=Battery/WiFi HUD, removed mood ring, performance WiFi power, persisted Amu persona modes, transparent subtitles and hidden tool calls.
+          EOF
+          echo "dst=$DST" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DST="${{ steps.verify.outputs.dst }}"
+          TAG='v24.3.44-always-persona-hud'
+          cat > release-notes.md <<'EOF'
+          ## muxun v24.3.44-always-persona-hud
+
+          - 圆屏顶部新增本机电池百分比和 WiFi 信号图标；
+          - 关闭屏幕外圈青绿色氛围描边；
+          - 关闭 WiFi 省电降速策略，降低待机后叫不醒、需要按键兜底的概率；
+          - 新增自然、温柔、活泼、干练、幽默五种对话性格模式，可语音切换并记忆；
+          - 继续固定称呼主人“阿木”，字幕透明且不显示工具调用代码。
+
+          合并 bin 从 `0x0` 烧录。
+          EOF
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title 'muxun v24.3.44-always-persona-hud' \
+            --notes-file release-notes.md || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
