@@ -1,0 +1,73 @@
+name: publish-v24346-artifact
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v24346-artifact.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: download firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf fw
+          gh run download 52094874598 -R "$GITHUB_REPOSITORY" -n muxun-firmware -D fw
+          find fw -maxdepth 4 -type f -printf '%p %s bytes\n'
+      - name: verify and rename
+        id: verify
+        run: |
+          set -euo pipefail
+          SRC="$(find fw -type f -name 'merged-binary.bin' | sort | head -1)"
+          if [ -z "$SRC" ]; then
+            SRC="$(find fw -type f -name '*.bin' -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)"
+          fi
+          test -n "$SRC"
+          SZ="$(stat -c%s "$SRC")"
+          test "$SZ" -gt 10000000
+          strings -a "$SRC" | grep -Fq 'muxun v24.3.46-input-response'
+          DST=muxun_integrated_v24.3.46_input_response.bin
+          cp "$SRC" "$DST"
+          SHA="$(sha256sum "$DST" | awk '{print $1}')"
+          sha256sum "$DST" > "$DST.sha256"
+          cat > "$DST.meta.txt" <<EOF
+          version=v24.3.46-input-response
+          size=$SZ
+          sha256=$SHA
+          source_run=https://github.com/$GITHUB_REPOSITORY/actions/runs/52094874598
+          source_commit=e0fa56321ab38ce5fdbc5ee0db1ca19a2ac6a3b3
+          flash_address=0x0
+          EOF
+          echo "dst=$DST" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DST="${{ steps.verify.outputs.dst }}"
+          TAG='v24.3.46-input-response'
+          cat > release-notes.md <<'EOF'
+          ## muxun v24.3.46-input-response
+
+          - 字幕按完整流式缓冲重新清洗，处理跨分片到达的 `~% self.xxx` 工具调用文本；
+          - 圆屏手势轮询从 100ms 缩短到 30ms，滑动阈值从 34px 降到 28px；
+          - 提高 SPI LVGL 显示任务调度优先级并使用 5ms 周期，降低滑动和按钮响应迟滞；
+          - 继承 v24.3.45 蚂蚁保护板大字体、高对比配色和默认亮度调整。
+
+          合并 bin 从 `0x0` 烧录。触控和字幕过滤仍需真机回归。
+          EOF
+          gh release create "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" \
+            --title 'muxun v24.3.46-input-response' \
+            --notes-file release-notes.md || \
+          gh release upload "$TAG" \
+            "$DST" "$DST.sha256" "$DST.meta.txt" --clobber
