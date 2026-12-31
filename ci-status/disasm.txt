@@ -1,0 +1,125 @@
+===== DISASM =====
+--- 0x42032cc8 .. 0x42032d20 ---
+
+build/xiaozhi.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .flash.text:
+
+42032cc8 <_ZN12_GLOBAL__N_1L4lineEP9_lv_obj_tPK18lv_point_precise_tml10lv_color_t$constprop$0>:
+42032cc8:	006136        	entry	a1, 48
+42032ccb:	02ad      	mov.n	a10, a2
+42032ccd:	0159      	s32i.n	a5, a1, 0
+42032ccf:	41f481        	l32r	a8, 420034a0 <_stext+0x3480> (4210fd14 <lv_line_create>)
+42032cd2:	0008e0        	callx8	a8
+42032cd5:	03bd      	mov.n	a11, a3
+42032cd7:	5c0c      	movi.n	a12, 5
+42032cd9:	0a2d      	mov.n	a2, a10
+42032cdb:	41f281        	l32r	a8, 420034a4 <_stext+0x3484> (4210fd28 <lv_line_set_points>)
+42032cde:	0008e0        	callx8	a8
+42032ce1:	01b8      	l32i.n	a11, a1, 0
+42032ce3:	02ad      	mov.n	a10, a2
+42032ce5:	0c0c      	movi.n	a12, 0
+42032ce7:	41f081        	l32r	a8, 420034a8 <_stext+0x3488> (420fad10 <lv_obj_set_style_line_color>)
+42032cea:	0008e0        	callx8	a8
+42032ced:	04bd      	mov.n	a11, a4
+42032cef:	02ad      	mov.n	a10, a2
+42032cf1:	0c0c      	movi.n	a12, 0
+42032cf3:	41ee81        	l32r	a8, 420034ac <_stext+0x348c> (420face4 <lv_obj_set_style_line_width>)
+42032cf6:	0008e0        	callx8	a8
+42032cf9:	02ad      	mov.n	a10, a2
+42032cfb:	0c0c      	movi.n	a12, 0
+42032cfd:	1b0c      	movi.n	a11, 1
+42032cff:	41ec81        	l32r	a8, 420034b0 <_stext+0x3490> (420facf8 <lv_obj_set_style_line_rounded>)
+42032d02:	0008e0        	callx8	a8
+42032d05:	0c0c      	movi.n	a12, 0
+42032d07:	02ad      	mov.n	a10, a2
+42032d09:	ffa0b2        	movi	a11, 255
+42032d0c:	41ea81        	l32r	a8, 420034b4 <_stext+0x3494> (420fad34 <lv_obj_set_style_line_opa>)
+42032d0f:	0008e0        	callx8	a8
+42032d12:	02ad      	mov.n	a10, a2
+42032d14:	2b0c      	movi.n	a11, 2
+42032d16:	397681        	l32r	a8, 420012f0 <_stext+0x12d0> (420f59b8 <lv_obj_remove_flag>)
+42032d19:	0008e0        	callx8	a8
+42032d1c:	0b1c      	movi.n	a11, 16
+42032d1e:	02ad      	mov.n	a10, a2
+--- 0x42031dd0 .. 0x42031e80 ---
+
+build/xiaozhi.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .flash.text:
+
+42031dd0 <balance_ui_attach(_lv_font_t const*)+0x558>:
+42031dd0:	0008      	l32i.n	a0, a0, 0
+42031dd2:	4567a1        	l32r	a10, 42003370 <_stext+0x3350> (55d6c2 <UserFrameTotalSize+0x55d5c2>)
+42031dd5:	0768      	l32i.n	a6, a7, 0
+42031dd7:	3d8481        	l32r	a8, 420013e8 <_stext+0x13c8> (421deb6c <lv_color_hex>)
+42031dda:	0008e0        	callx8	a8
+42031ddd:	11ba80        	slli	a11, a10, 8
+42031de0:	0c0c      	movi.n	a12, 0
+42031de2:	06ad      	mov.n	a10, a6
+42031de4:	41b8b0        	srli	a11, a11, 8
+42031de7:	3d5e81        	l32r	a8, 42001360 <_stext+0x1340> (420fac70 <lv_obj_set_style_border_color>)
+42031dea:	0008e0        	callx8	a8
+42031ded:	07a8      	l32i.n	a10, a7, 0
+42031def:	0c0c      	movi.n	a12, 0
+42031df1:	1b0c      	movi.n	a11, 1
+42031df3:	3d5a81        	l32r	a8, 4200135c <_stext+0x133c> (420faca8 <lv_obj_set_style_border_width>)
+42031df6:	0008e0        	callx8	a8
+42031df9:	07a8      	l32i.n	a10, a7, 0
+42031dfb:	1b0c      	movi.n	a11, 1
+42031dfd:	3d3b81        	l32r	a8, 420012ec <_stext+0x12cc> (420f5f3c <lv_obj_add_flag>)
+42031e00:	0008e0        	callx8	a8
+42031e03:	451481        	l32r	a8, 42003254 <_stext+0x3234> (3fcacb70 <(anonymous namespace)::s_floatBtn>)
+42031e06:	455ba1        	l32r	a10, 42003374 <_stext+0x3354> (42031234 <(anonymous namespace)::refresh(_lv_timer_t*)>)
+42031e09:	0859      	s32i.n	a5, a8, 0
+42031e0b:	0c0c      	movi.n	a12, 0
+42031e0d:	f4a1b2        	movi	a11, 0x1f4
+42031e10:	3e2481        	l32r	a8, 420016a0 <_stext+0x1680> (42108334 <lv_timer_create>)
+42031e13:	0008e0        	callx8	a8
+42031e16:	4558a1        	l32r	a10, 42003378 <_stext+0x3358> (42031808 <(anonymous namespace)::swipeTimer(_lv_timer_t*)>)
+42031e19:	0c0c      	movi.n	a12, 0
+42031e1b:	eb1c      	movi.n	a11, 30
+42031e1d:	3e2081        	l32r	a8, 420016a0 <_stext+0x1680> (42108334 <lv_timer_create>)
+42031e20:	0008e0        	callx8	a8
+42031e23:	4556a1        	l32r	a10, 4200337c <_stext+0x335c> (42030ce4 <(anonymous namespace)::aiAnimTimer(_lv_timer_t*)>)
+42031e26:	0c0c      	movi.n	a12, 0
+42031e28:	1b2c      	movi.n	a11, 33
+42031e2a:	3e1d81        	l32r	a8, 420016a0 <_stext+0x1680> (42108334 <lv_timer_create>)
+42031e2d:	0008e0        	callx8	a8
+42031e30:	f01d      	retw.n
+	...
+
+42031e34 <balance_ui_update_chat_font(_lv_font_t const*)>:
+42031e34:	004136        	entry	a1, 32
+42031e37:	20a220        	or	a10, a2, a2
+42031e3a:	030216        	beqz	a2, 42031e6e <balance_ui_update_chat_font(_lv_font_t const*)+0x3a>
+42031e3d:	44c581        	l32r	a8, 42003154 <_stext+0x3134> (3fcabd30 <(anonymous namespace)::s_chatFont>)
+42031e40:	002892        	l32i	a9, a8, 0
+42031e43:	271927        	beq	a9, a2, 42031e6e <balance_ui_update_chat_font(_lv_font_t const*)+0x3a>
+42031e46:	0829      	s32i.n	a2, a8, 0
+42031e48:	0497a5        	call8	420367c4 <wifi_screen_apply_font(_lv_font_t const*)>
+42031e4b:	44bb21        	l32r	a2, 42003138 <_stext+0x3118> (3fcabd44 <(anonymous namespace)::s_subs>)
+42031e4e:	0ca472        	movi	a7, 0x40c
+42031e51:	0122a2        	l32i	a10, a2, 4
+42031e54:	1a8c      	beqz.n	a10, 42031e59 <balance_ui_update_chat_font(_lv_font_t const*)+0x25>
+42031e56:	fe9465        	call8	4203079c <(anonymous namespace)::subApplyFont(_lv_obj_t*)>
+42031e59:	44b981        	l32r	a8, 42003140 <_stext+0x3120> (3fcac968 <(anonymous namespace)::s_pwrReq>)
+42031e5c:	227a      	add.n	a2, a2, a7
+42031e5e:	ef9287        	bne	a2, a8, 42031e51 <balance_ui_update_chat_font(_lv_font_t const*)+0x1d>
+42031e61:	fe95e5        	call8	420307c0 <(anonymous namespace)::bmsApplyChatFonts()>
+42031e64:	44de81        	l32r	a8, 420031dc <_stext+0x31bc> (3fcacb00 <(anonymous namespace)::s_battLabel>)
+42031e67:	08a8      	l32i.n	a10, a8, 0
+42031e69:	1a8c      	beqz.n	a10, 42031e6e <balance_ui_update_chat_font(_lv_font_t const*)+0x3a>
+42031e6b:	fe9325        	call8	4203079c <(anonymous namespace)::subApplyFont(_lv_obj_t*)>
+42031e6e:	f01d      	retw.n
+
+42031e70 <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)>:
+42031e70:	006136        	entry	a1, 48
+42031e73:	028d      	mov.n	a8, a2
+42031e75:	44e621        	l32r	a2, 42003210 <_stext+0x31f0> (3fcacb3c <(anonymous namespace)::s_aiAvatar>)
+42031e78:	0298      	l32i.n	a9, a2, 0
+42031e7a:	170956        	bnez	a9, 42031fee <balance_ui_attach_ai_avatar(_lv_obj_t*, _lv_obj_t*, _lv_obj_t*)+0x17e>
+42031e7d:	44e691        	l32r	a9, 42003218 <_stext+0x31f8> (3fcacb74 <(anonymous namespace)::s_aiScr>)
+===== END DISASM =====
